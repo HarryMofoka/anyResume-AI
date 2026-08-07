@@ -95,10 +95,6 @@ function buildCleanSectionContent(s: Section, lang: string): string {
   return '';
 }
 
-/**
- * buildCleanHtml component/function.
- * Handles core logic or rendering for this module.
- */
 export function buildCleanHtml(resume: ResumeWithSections): string {
   const pi = getPersonalInfo(resume);
   const sections = visibleSections(resume);

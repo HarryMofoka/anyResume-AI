@@ -10,10 +10,6 @@ interface AISuggestionProps {
   onDismiss: () => void;
 }
 
-/**
- * AISuggestion component/function.
- * Handles core logic or rendering for this module.
- */
 export function AISuggestion({ suggestion, onApply, onDismiss }: AISuggestionProps) {
   
   return (

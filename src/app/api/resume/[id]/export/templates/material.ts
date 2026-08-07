@@ -93,10 +93,6 @@ function buildMaterialSectionContent(section: Section, lang: string): string {
   return '';
 }
 
-/**
- * buildMaterialHtml component/function.
- * Handles core logic or rendering for this module.
- */
 export function buildMaterialHtml(resume: ResumeWithSections): string {
   const pi = getPersonalInfo(resume);
   const sections = visibleSections(resume);

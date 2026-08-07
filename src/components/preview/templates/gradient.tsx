@@ -21,10 +21,6 @@ import { QrCodesPreview } from '../qr-codes-preview';
 const GRADIENT = 'linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%)';
 const ACCENT = '#a855f7';
 
-/**
- * GradientTemplate component/function.
- * Handles core logic or rendering for this module.
- */
 export function GradientTemplate({ resume }: { resume: Resume }) {
   const personalInfo = resume.sections.find((s) => s.type === 'personal_info');
   const pi = (personalInfo?.content || {}) as PersonalInfoContent;

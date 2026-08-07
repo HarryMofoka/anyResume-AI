@@ -4,10 +4,6 @@ import { Pencil, Eye } from "lucide-react";
 import { useEditorStore } from "@/stores/editor-store";
 import { cn } from "@/lib/utils";
 
-/**
- * EditorMobileTabBar component/function.
- * Handles core logic or rendering for this module.
- */
 export function EditorMobileTabBar() {
     const { mobileActiveTab, setMobileActiveTab } = useEditorStore();
 

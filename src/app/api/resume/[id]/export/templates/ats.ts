@@ -72,10 +72,6 @@ function buildAtsSectionContent(section: Section, lang: string): string {
   return '';
 }
 
-/**
- * buildAtsHtml component/function.
- * Handles core logic or rendering for this module.
- */
 export function buildAtsHtml(resume: ResumeWithSections): string {
   const pi = getPersonalInfo(resume);
   const sections = visibleSections(resume);

@@ -73,10 +73,6 @@ function buildAcademicSectionContent(section: Section, lang: string): string {
   return '';
 }
 
-/**
- * buildAcademicHtml component/function.
- * Handles core logic or rendering for this module.
- */
 export function buildAcademicHtml(resume: ResumeWithSections): string {
   const pi = getPersonalInfo(resume);
   const sections = visibleSections(resume);

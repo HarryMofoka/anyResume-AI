@@ -16,10 +16,6 @@ interface InterviewReportViewProps {
   session: InterviewSession;
 }
 
-/**
- * InterviewReportView component/function.
- * Handles core logic or rendering for this module.
- */
 export function InterviewReportView({ report, session }: InterviewReportViewProps) {
   
   return (

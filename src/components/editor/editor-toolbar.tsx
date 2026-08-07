@@ -20,10 +20,6 @@ interface EditorToolbarProps {
   resumeId: string;
 }
 
-/**
- * EditorToolbar component/function.
- * Handles core logic or rendering for this module.
- */
 export function EditorToolbar({ resumeId }: EditorToolbarProps) {
     const router = useRouter();
   const { toggleThemeEditor, showThemeEditor, undo, redo, undoStack, redoStack } = useEditorStore();
@@ -61,7 +57,7 @@ export function EditorToolbar({ resumeId }: EditorToolbarProps) {
           {currentResume?.title || ''}
         </span>
         <span className="hidden text-xs text-zinc-400 sm:inline">
-          {isSaving ? "Saving..." : isDirty ? (autoSave ? '' : "Unsaved") : "Auto-saved"
+          {isSaving ? "Saving..." : isDirty ? (autoSave ? '' : "Unsaved") : "Auto-saved"}
         </span>
         {!autoSave && isDirty && !isSaving && (
           <Button

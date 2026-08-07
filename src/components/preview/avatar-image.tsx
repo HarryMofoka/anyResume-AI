@@ -8,10 +8,6 @@ interface AvatarImageProps {
   wrapperStyle?: React.CSSProperties;
 }
 
-/**
- * AvatarImage component/function.
- * Handles core logic or rendering for this module.
- */
 export function AvatarImage({
   src,
   avatarStyle = 'oneInch',

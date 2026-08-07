@@ -9,10 +9,6 @@ interface InterviewerMessageProps {
   config: InterviewerConfig;
 }
 
-/**
- * InterviewerMessage component/function.
- * Handles core logic or rendering for this module.
- */
 export function InterviewerMessage({ content, config }: InterviewerMessageProps) {
   const displayContent = content.replace(/\[ROUND_COMPLETE\]/g, '').trim();
 

@@ -9,10 +9,6 @@ const SLATE_500 = '#64748b';
 const SLATE_400 = '#94a3b8';
 const SLATE_50 = '#f8fafc';
 
-/**
- * NordicTemplate component/function.
- * Handles core logic or rendering for this module.
- */
 export function NordicTemplate({ resume }: { resume: Resume }) {
   const personalInfo = resume.sections.find((s) => s.type === 'personal_info');
   const pi = (personalInfo?.content || {}) as PersonalInfoContent;

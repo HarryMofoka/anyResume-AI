@@ -13,10 +13,6 @@ interface Props {
   onUpdate: (content: Partial<SkillsContent>) => void;
 }
 
-/**
- * SkillsSection component/function.
- * Handles core logic or rendering for this module.
- */
 export function SkillsSection({ section, onUpdate }: Props) {
     const content = section.content as SkillsContent;
   const categories = Array.isArray(content.categories) ? content.categories : [];

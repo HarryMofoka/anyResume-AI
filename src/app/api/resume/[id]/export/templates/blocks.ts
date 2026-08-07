@@ -94,10 +94,6 @@ function buildBlocksSectionContent(section: Section, lang: string): string {
   return '';
 }
 
-/**
- * buildBlocksHtml component/function.
- * Handles core logic or rendering for this module.
- */
 export function buildBlocksHtml(resume: ResumeWithSections): string {
   const pi = getPersonalInfo(resume);
   const sections = visibleSections(resume);

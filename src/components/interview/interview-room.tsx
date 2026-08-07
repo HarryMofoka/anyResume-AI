@@ -17,26 +17,6 @@ import { RoundTransition } from './round-transition';
 import { ThinkingIndicator } from './thinking-indicator';
 import type { InterviewerConfig } from '@/types/interview';
 
-/** Convert DB messages to UIMessage format */
-function dbMessagesToUIMessages(dbMessages: any[]): UIMessage[] {
-  return dbMessages
-    .filter((m: any) => m.role !== 'system')
-    .map((m: any) => ({
-      id: m.id,
-      role: m.role === 'interviewer' ? ('assistant' as const) : ('user' as const),
-      parts: [{ type: 'text' as const, text: m.content }],
-    }));
-}
-
-interface InterviewRoomProps {
-  sessionId: string;
-  initialMessages?: UIMessage[];
-}
-
-/**
- * InterviewRoom component/function.
- * Handles core logic or rendering for this module.
- */
 export function InterviewRoom({ sessionId, initialMessages }: InterviewRoomProps) {
     const router = useRouter();
   const { rounds, currentRoundIndex, setCurrentRoundIndex, advanceToNextRound, setIsGeneratingReport, status: sessionStatus } =

@@ -9,10 +9,6 @@ function getHeaders(): Record<string, string> {
   return fp ? { 'x-fingerprint': fp, 'Content-Type': 'application/json' } : { 'Content-Type': 'application/json' };
 }
 
-/**
- * useMessagePagination component/function.
- * Handles core logic or rendering for this module.
- */
 export function useMessagePagination() {
   const [historicalMessages, setHistoricalMessages] = useState<UIMessage[]>([]);
   const [hasMore, setHasMore] = useState(false);

@@ -12,10 +12,6 @@ interface MessageListProps {
   interviewerConfig: InterviewerConfig;
 }
 
-/**
- * MessageList component/function.
- * Handles core logic or rendering for this module.
- */
 export function MessageList({ messages, interviewerConfig }: MessageListProps) {
   const endRef = useRef<HTMLDivElement>(null);
 

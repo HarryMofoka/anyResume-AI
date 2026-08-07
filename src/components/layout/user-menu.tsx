@@ -13,10 +13,6 @@ import {
 import { BrandSwitcher } from '@/components/layout/brand-switcher';
 import { useRuntimeConfig } from '@/components/providers/runtime-config-provider';
 
-/**
- * UserMenu component/function.
- * Handles core logic or rendering for this module.
- */
 export function UserMenu() {
   const { user, signOut } = useAuth();
     const { authEnabled } = useRuntimeConfig();

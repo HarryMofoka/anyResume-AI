@@ -7,10 +7,6 @@ import { QrCodesPreview } from '../qr-codes-preview';
 
 const DARK_GREEN = '#004d40';
 
-/**
- * FormalTemplate component/function.
- * Handles core logic or rendering for this module.
- */
 export function FormalTemplate({ resume }: { resume: Resume }) {
   const personalInfo = resume.sections.find((s) => s.type === 'personal_info');
   const pi = (personalInfo?.content || {}) as PersonalInfoContent;

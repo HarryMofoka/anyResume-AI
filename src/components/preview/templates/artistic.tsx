@@ -21,10 +21,6 @@ const PRIMARY = '#1e1b4b';
 const ACCENT = '#f43f5e';
 const HIGHLIGHT = '#fbbf24';
 
-/**
- * ArtisticTemplate component/function.
- * Handles core logic or rendering for this module.
- */
 export function ArtisticTemplate({ resume }: { resume: Resume }) {
   const personalInfo = resume.sections.find((s) => s.type === 'personal_info');
   const pi = (personalInfo?.content || {}) as PersonalInfoContent;

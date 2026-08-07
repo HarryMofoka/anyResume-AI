@@ -30,10 +30,6 @@ interface EditorCanvasProps {
   onReorderSections: (sections: ResumeSection[]) => void;
 }
 
-/**
- * EditorCanvas component/function.
- * Handles core logic or rendering for this module.
- */
 export function EditorCanvas({
   sections,
   onUpdateSection,

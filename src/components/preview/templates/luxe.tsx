@@ -21,10 +21,6 @@ const GOLD = '#d4af37';
 const TEXT = '#000000';
 const BG = '#fafaf9';
 
-/**
- * LuxeTemplate component/function.
- * Handles core logic or rendering for this module.
- */
 export function LuxeTemplate({ resume }: { resume: Resume }) {
   const personalInfo = resume.sections.find((s) => s.type === 'personal_info');
   const pi = (personalInfo?.content || {}) as PersonalInfoContent;

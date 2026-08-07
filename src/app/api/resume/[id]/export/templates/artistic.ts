@@ -97,10 +97,6 @@ function buildArtisticSectionContent(section: Section, lang: string): string {
   return '';
 }
 
-/**
- * buildArtisticHtml component/function.
- * Handles core logic or rendering for this module.
- */
 export function buildArtisticHtml(resume: ResumeWithSections): string {
   const pi = getPersonalInfo(resume);
   const sections = visibleSections(resume);

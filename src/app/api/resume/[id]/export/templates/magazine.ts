@@ -96,10 +96,6 @@ function buildMagazineSectionContent(section: Section, lang: string): string {
   return '';
 }
 
-/**
- * buildMagazineHtml component/function.
- * Handles core logic or rendering for this module.
- */
 export function buildMagazineHtml(resume: ResumeWithSections): string {
   const pi = getPersonalInfo(resume);
   const sections = visibleSections(resume);

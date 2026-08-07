@@ -8,10 +8,6 @@ interface ThinkingIndicatorProps {
 
 const WAVE_DELAYS = [0, 150, 300, 450, 600];
 
-/**
- * ThinkingIndicator component/function.
- * Handles core logic or rendering for this module.
- */
 export function ThinkingIndicator({ config }: ThinkingIndicatorProps) {
   return (
     <div className="flex items-center gap-3 rounded-2xl border border-brand-muted bg-white px-4 py-3 shadow-sm dark:border-brand-muted dark:bg-zinc-900">

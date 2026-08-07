@@ -67,10 +67,6 @@ function sortResumes(resumes: Resume[], sort: SortOption): Resume[] {
   }
 }
 
-/**
- * DashboardPage component/function.
- * Handles core logic or rendering for this module.
- */
 export default function DashboardPage() {
     const { resumes, isLoading, fetchResumes, createResume, deleteResume, renameResume, duplicateResume } = useResume();
   const { openModal, activeModal, closeModal } = useUIStore();

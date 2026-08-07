@@ -9,10 +9,6 @@ interface InterviewerBannerProps {
   questionCount: number;
 }
 
-/**
- * InterviewerBanner component/function.
- * Handles core logic or rendering for this module.
- */
 export function InterviewerBanner({ config, questionCount }: InterviewerBannerProps) {
     const { rounds, currentRoundIndex } = useInterviewStore();
   const currentRound = rounds[currentRoundIndex];

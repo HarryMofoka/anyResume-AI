@@ -17,7 +17,7 @@ function isToolPart(part: any): boolean {
 
 function getToolName(part: any): string {
   // AI SDK v6: type is "tool-{toolName}", e.g., "tool-updateSection"
-  return part.type.spli"-".slice(1).join('-');
+  return part.type.split("-").slice(1).join('-');
 }
 
 function CollapsibleBlock({
@@ -138,10 +138,6 @@ function APIKeyMissingCard() {
   );
 }
 
-/**
- * AIMessage component/function.
- * Handles core logic or rendering for this module.
- */
 export function AIMessage({ message }: AIMessageProps) {
   const isUser = message.role === 'user';
 

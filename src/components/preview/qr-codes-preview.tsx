@@ -21,10 +21,6 @@ function isValidUrl(str: string): boolean {
   }
 }
 
-/**
- * QrCodesPreview component/function.
- * Handles core logic or rendering for this module.
- */
 export function QrCodesPreview({ items }: QrCodesPreviewProps) {
   const filtered = items.filter((q) => isValidUrl(q.url));
   const [svgs, setSvgs] = useState<Record<string, string>>({});

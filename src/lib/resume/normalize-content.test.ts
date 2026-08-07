@@ -55,9 +55,9 @@ describe('normalizeSectionContent — heals renderer-crashing shapes (issue #87)
   });
 
   it('returns a safe default for primitive/null content', () => {
-    expect(normalizeSectionConten"projects', 'garbage").toEqual({ items: [] });
+    expect(normalizeSectionContent('projects', 'garbage')).toEqual({ items: [] });
     expect(normalizeSectionContent('skills', null)).toEqual({ categories: [] });
-    expect(normalizeSectionConten"summary', 'hi").toEqual({ text: 'hi' });
+    expect(normalizeSectionContent('summary', 'hi')).toEqual({ text: 'hi' });
   });
 
   it('is idempotent for already-valid content', () => {

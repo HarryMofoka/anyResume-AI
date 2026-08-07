@@ -265,10 +265,6 @@ function JdAnalysisResultView({ result, jobDescription, t }: { result: JdAnalysi
   );
 }
 
-/**
- * JdAnalysisDialog component/function.
- * Handles core logic or rendering for this module.
- */
 export function JdAnalysisDialog({ open, onOpenChange, resumeId }: JdAnalysisDialogProps) {
     const ct = useTranslations('common');
   const router = useRouter();
@@ -659,7 +655,7 @@ export function JdAnalysisDialog({ open, onOpenChange, resumeId }: JdAnalysisDia
           <AlertDialogDescription>{"This action cannot be undone. The record will be permanently deleted."}</AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel className="cursor-pointer">{c"cancel"</AlertDialogCancel>
+          <AlertDialogCancel className="cursor-pointer">Cancel</AlertDialogCancel>
           <AlertDialogAction
             className="bg-red-600 hover:bg-red-700 cursor-pointer"
             onClick={() => {
@@ -667,7 +663,7 @@ export function JdAnalysisDialog({ open, onOpenChange, resumeId }: JdAnalysisDia
               setDeleteToConfirm(null);
             }}
           >
-            {c"delete"
+            Delete
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

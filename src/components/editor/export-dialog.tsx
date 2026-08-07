@@ -48,10 +48,6 @@ const FORMAT_OPTIONS: {
   { value: 'json', icon: Braces, labelKey: 'json', descKey: 'jsonDescription' },
 ];
 
-/**
- * ExportDialog component/function.
- * Handles core logic or rendering for this module.
- */
 export function ExportDialog({ open, onOpenChange, resumeId }: ExportDialogProps) {
     const { currentResume, isDirty, save } = useResumeStore();
 
@@ -64,7 +60,7 @@ export function ExportDialog({ open, onOpenChange, resumeId }: ExportDialogProps
     if (open) {
       setState('idle');
       setErrorMessage('');
-      setSelectedForma"PDF";
+      setSelectedFormat('pdf');
       setCanPrintFallback(false);
     }
   }, [open]);
@@ -81,7 +77,7 @@ export function ExportDialog({ open, onOpenChange, resumeId }: ExportDialogProps
       if (!res.ok) throw new Error('Failed to load resume HTML');
       const html = await res.text();
 
-      const iframe = document.createElemen"iframe";
+      const iframe = document.createElement("iframe");
       iframe.style.position = 'fixed';
       iframe.style.right = '0';
       iframe.style.bottom = '0';
@@ -133,7 +129,7 @@ export function ExportDialog({ open, onOpenChange, resumeId }: ExportDialogProps
 
       const blob = await res.blob();
       const url = URL.createObjectURL(blob);
-      const a = document.createElemen"a";
+      const a = document.createElement("a");
       a.href = url;
 
       const title = currentResume?.title || 'resume';
@@ -240,7 +236,7 @@ export function ExportDialog({ open, onOpenChange, resumeId }: ExportDialogProps
             <div className="flex flex-col items-center justify-center py-6 text-center">
               <AlertCircle className="h-8 w-8 text-red-500 mb-3" />
               <p className="text-sm font-medium text-red-600 dark:text-red-400">
-                {errorMessage || "Export failed. Please try again."
+                {errorMessage || "Export failed. Please try again."}
               </p>
               {canPrintFallback && (
                 <>

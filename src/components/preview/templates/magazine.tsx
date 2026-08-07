@@ -21,10 +21,6 @@ const PRIMARY = '#1a1a1a';
 const ACCENT = '#dc2626';
 const SECONDARY = '#44403c';
 
-/**
- * MagazineTemplate component/function.
- * Handles core logic or rendering for this module.
- */
 export function MagazineTemplate({ resume }: { resume: Resume }) {
   const personalInfo = resume.sections.find((s) => s.type === 'personal_info');
   const pi = (personalInfo?.content || {}) as PersonalInfoContent;

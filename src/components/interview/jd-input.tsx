@@ -9,10 +9,6 @@ interface JDInputProps {
   onChange: (value: string) => void;
 }
 
-/**
- * JDInput component/function.
- * Handles core logic or rendering for this module.
- */
 export function JDInput({ value, onChange }: JDInputProps) {
   
   return (

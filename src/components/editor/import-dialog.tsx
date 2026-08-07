@@ -27,10 +27,6 @@ interface ImportDialogProps {
 
 type ImportState = 'idle' | 'importing' | 'success' | 'error';
 
-/**
- * ImportDialog component/function.
- * Handles core logic or rendering for this module.
- */
 export function ImportDialog({ open, onOpenChange, resumeId }: ImportDialogProps) {
     const { currentResume, setResume, save } = useResumeStore();
 
@@ -178,7 +174,7 @@ export function ImportDialog({ open, onOpenChange, resumeId }: ImportDialogProps
             <div className="flex flex-col items-center justify-center py-6 text-center">
               <AlertCircle className="mb-3 h-8 w-8 text-red-500" />
               <p className="text-sm font-medium text-red-600 dark:text-red-400">
-                {errorMessage || "Import failed. Please try again."
+                {errorMessage || "Import failed. Please try again."}
               </p>
             </div>
           )}

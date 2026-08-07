@@ -221,10 +221,6 @@ function buildMockResume(template: string): Resume {
   }) as Resume;
 }
 
-/**
- * TemplatesPage component/function.
- * Handles core logic or rendering for this module.
- */
 export default function TemplatesPage() {
     const router = useRouter();
   const { createResume } = useResume();

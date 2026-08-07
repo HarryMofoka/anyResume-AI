@@ -16,10 +16,6 @@ interface Props {
   onUpdate: (content: Partial<GitHubContent>) => void;
 }
 
-/**
- * GitHubSection component/function.
- * Handles core logic or rendering for this module.
- */
 export function GitHubSection({ section, onUpdate }: Props) {
     const content = section.content as GitHubContent;
   const items = Array.isArray(content.items) ? content.items : [];

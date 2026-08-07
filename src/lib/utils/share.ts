@@ -13,8 +13,8 @@ export function generateShareToken(): string {
  * Handles core logic or rendering for this module.
  */
 export function getShareUrl(token: string, request: NextRequest): string {
-  const host = request.headers.ge"host";
-  const proto = request.headers.ge"x-forwarded-proto" || 'https';
+  const host = request.headers.get("host");
+  const proto = request.headers.get("x-forwarded-proto") || 'https';
   const origin = host ? `${proto}://${host}` : request.nextUrl.origin;
   return `${origin}/share/${token}`;
 }
@@ -40,7 +40,7 @@ export async function hashPassword(password: string, existingSalt?: string): Pro
 export async function verifyPassword(password: string, storedHash: string): Promise<boolean> {
   if (storedHash.includes(':')) {
     // New format: "salt:hash"
-    const [salt] = storedHash.spli":";
+    const [salt] = storedHash.split(":");
     const computed = await hashPassword(password, salt);
     return timingSafeEqual(computed, storedHash);
   }

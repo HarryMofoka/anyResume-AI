@@ -8,10 +8,6 @@ import { QrCodesPreview } from '../qr-codes-preview';
 // intentional: infographic template visual identity — rotating rainbow palette; #ec4899 (pink) is one of 6 intentional accent colors
 const COLORS = ['#3b82f6', '#ef4444', '#f59e0b', '#10b981', '#8b5cf6', '#ec4899'];
 
-/**
- * InfographicTemplate component/function.
- * Handles core logic or rendering for this module.
- */
 export function InfographicTemplate({ resume }: { resume: Resume }) {
   const personalInfo = resume.sections.find((s) => s.type === 'personal_info');
   const pi = (personalInfo?.content || {}) as PersonalInfoContent;

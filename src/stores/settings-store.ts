@@ -12,6 +12,10 @@ interface SettingsStore {
   autoSave: boolean;
   autoSaveInterval: number; // in milliseconds
 
+  // AI Usage & Spend Tracking
+  totalTokensUsed: number;
+  estimatedSpendUSD: number;
+
   // Hydration state
   _hydrated: boolean;
   _syncing: boolean;
@@ -23,6 +27,8 @@ interface SettingsStore {
   setAIModel: (model: string) => void;
   setAutoSave: (enabled: boolean) => void;
   setAutoSaveInterval: (interval: number) => void;
+  trackAIUsage: (tokens: number, costUSD?: number) => void;
+  resetAIUsage: () => void;
   hydrate: () => void;
 }
 
@@ -121,10 +127,6 @@ function loadApiKeyLocally(): string {
   }
 }
 
-/**
- * getAIHeaders component/function.
- * Handles core logic or rendering for this module.
- */
 export function getAIHeaders(): Record<string, string> {
   const { aiProvider, aiApiKey, aiBaseURL, aiModel } = useSettingsStore.getState();
   const headers: Record<string, string> = {};
@@ -135,10 +137,6 @@ export function getAIHeaders(): Record<string, string> {
   return headers;
 }
 
-/**
- * useSettingsStore component/function.
- * Handles core logic or rendering for this module.
- */
 export const useSettingsStore = create<SettingsStore>((set, get) => ({
   aiProvider: 'openai',
   aiApiKey: '',
@@ -146,8 +144,35 @@ export const useSettingsStore = create<SettingsStore>((set, get) => ({
   aiModel: 'gpt-4o',
   autoSave: true,
   autoSaveInterval: 500,
+  totalTokensUsed: 0,
+  estimatedSpendUSD: 0,
   _hydrated: false,
   _syncing: false,
+
+  trackAIUsage: (tokens: number, costUSD?: number) => {
+    const calculatedCost = costUSD ?? Number((tokens * 0.000005).toFixed(6));
+    set((state) => {
+      const nextTokens = state.totalTokensUsed + tokens;
+      const nextSpend = Number((state.estimatedSpendUSD + calculatedCost).toFixed(6));
+      if (typeof window !== 'undefined') {
+        try {
+          localStorage.setItem('anyresume_ai_tokens', String(nextTokens));
+          localStorage.setItem('anyresume_ai_spend', String(nextSpend));
+        } catch {}
+      }
+      return { totalTokensUsed: nextTokens, estimatedSpendUSD: nextSpend };
+    });
+  },
+
+  resetAIUsage: () => {
+    set({ totalTokensUsed: 0, estimatedSpendUSD: 0 });
+    if (typeof window !== 'undefined') {
+      try {
+        localStorage.removeItem('anyresume_ai_tokens');
+        localStorage.removeItem('anyresume_ai_spend');
+      } catch {}
+    }
+  },
 
   setAIProvider: (provider) => {
     const { aiProvider: prev, aiBaseURL, aiModel, aiApiKey } = get();

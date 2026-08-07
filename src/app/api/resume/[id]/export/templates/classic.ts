@@ -11,10 +11,6 @@ import type {
 } from '@/types/resume';
 import { esc, md, degreeField, getPersonalInfo, visibleSections, buildHighlights, buildQrCodesHtml, type ResumeWithSections, type Section } from '../utils';
 
-/**
- * buildClassicSectionContent component/function.
- * Handles core logic or rendering for this module.
- */
 export function buildClassicSectionContent(section: Section, lang: string = 'en'): string {
   const c = section.content as any;
   if (section.type === 'summary') return `<div class="text-sm text-zinc-600 leading-relaxed">${md((c as SummaryContent).text)}</div>`;
@@ -76,10 +72,6 @@ export function buildClassicSectionContent(section: Section, lang: string = 'en'
   return '';
 }
 
-/**
- * buildClassicHtml component/function.
- * Handles core logic or rendering for this module.
- */
 export function buildClassicHtml(resume: ResumeWithSections): string {
   const pi = getPersonalInfo(resume);
   const sections = visibleSections(resume);

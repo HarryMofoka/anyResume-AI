@@ -1,10 +1,6 @@
 import { Header } from '@/components/layout/header';
 import { SettingsDialog } from '@/components/settings/settings-dialog';
 
-/**
- * LinkedInPhotoLayout component/function.
- * Handles core logic or rendering for this module.
- */
 export default function LinkedInPhotoLayout({
   children,
 }: {

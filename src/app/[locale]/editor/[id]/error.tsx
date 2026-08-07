@@ -3,10 +3,6 @@
 import { useEffect } from 'react';
 import { AlertTriangle, RotateCcw } from 'lucide-react';
 
-/**
- * EditorError component/function.
- * Handles core logic or rendering for this module.
- */
 export default function EditorError({
   error,
   reset,

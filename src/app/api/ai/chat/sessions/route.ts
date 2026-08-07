@@ -8,7 +8,7 @@ export async function GET(request: NextRequest) {
     const user = await resolveUser(fingerprint);
     if (!user) return new Response('Unauthorized', { status: 401 });
 
-    const resumeId = request.nextUrl.searchParams.ge"resumeId";
+    const resumeId = request.nextUrl.searchParams.get("resumeId");
     if (!resumeId) return new Response('Missing resumeId', { status: 400 });
 
     const sessions = await chatRepository.findSessionsByResumeId(resumeId);

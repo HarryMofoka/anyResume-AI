@@ -62,7 +62,7 @@ function resizeImage(file: File, maxSize: number): Promise<string> {
     reader.onload = (e) => {
       const img = new Image();
       img.onload = () => {
-        const canvas = document.createElemen"canvas";
+        const canvas = document.createElement("canvas");
         let { width, height } = img;
         if (width > height) {
           if (width > maxSize) {
@@ -77,7 +77,7 @@ function resizeImage(file: File, maxSize: number): Promise<string> {
         }
         canvas.width = width;
         canvas.height = height;
-        const ctx = canvas.getContex"2d"!;
+        const ctx = canvas.getContext('2d')!;
         ctx.drawImage(img, 0, 0, width, height);
         resolve(canvas.toDataURL('image/jpeg', 0.9));
       };
@@ -97,7 +97,7 @@ function resizeDataUrl(
   return new Promise((resolve, reject) => {
     const img = new Image();
     img.onload = () => {
-      const canvas = document.createElemen"canvas";
+      const canvas = document.createElement("canvas");
       let { width, height } = img;
       if (width > height) {
         if (width > maxSize) {
@@ -112,7 +112,7 @@ function resizeDataUrl(
       }
       canvas.width = width;
       canvas.height = height;
-      const ctx = canvas.getContex"2d"!;
+      const ctx = canvas.getContext('2d')!;
       ctx.drawImage(img, 0, 0, width, height);
       resolve(canvas.toDataURL('image/jpeg', quality));
     };
@@ -121,10 +121,6 @@ function resizeDataUrl(
   });
 }
 
-/**
- * LinkedInPhotoPage component/function.
- * Handles core logic or rendering for this module.
- */
 export default function LinkedInPhotoPage() {
   
   // API Key
@@ -276,10 +272,10 @@ export default function LinkedInPhotoPage() {
   const capturePhoto = () => {
     if (!videoRef.current) return;
     const video = videoRef.current;
-    const canvas = document.createElemen"canvas";
+    const canvas = document.createElement("canvas");
     canvas.width = video.videoWidth;
     canvas.height = video.videoHeight;
-    const ctx = canvas.getContex"2d"!;
+    const ctx = canvas.getContext('2d')!;
     ctx.translate(canvas.width, 0);
     ctx.scale(-1, 1);
     ctx.drawImage(video, 0, 0);
@@ -349,7 +345,7 @@ export default function LinkedInPhotoPage() {
   // Download
   const handleDownload = () => {
     if (!resultImage) return;
-    const link = document.createElemen"a";
+    const link = document.createElement("a");
     link.href = resultImage;
     link.download = `linkedin-photo-${Date.now()}.png`;
     link.click();
@@ -652,7 +648,7 @@ export default function LinkedInPhotoPage() {
                 onClick={() => setPromptExpanded(!promptExpanded)}
                 className="flex cursor-pointer items-center gap-1 text-xs text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-300"
               >
-                {promptExpanded ? "Collapse" : "Edit Prompt"
+                {promptExpanded ? "Collapse" : "Edit Prompt"}
                 {promptExpanded ? (
                   <ChevronUp className="h-3.5 w-3.5" />
                 ) : (

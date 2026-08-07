@@ -14,10 +14,6 @@ const DragHandleCtx = createContext<DragHandleContext>({
   listeners: undefined,
 });
 
-/**
- * useDragHandle component/function.
- * Handles core logic or rendering for this module.
- */
 export function useDragHandle() {
   return useContext(DragHandleCtx);
 }
@@ -27,10 +23,6 @@ interface SortableSectionProps {
   children: React.ReactNode;
 }
 
-/**
- * SortableSection component/function.
- * Handles core logic or rendering for this module.
- */
 export function SortableSection({ id, children }: SortableSectionProps) {
   const {
     attributes,

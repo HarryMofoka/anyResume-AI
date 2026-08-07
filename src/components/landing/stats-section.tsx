@@ -1,10 +1,6 @@
 
 const STATS = ['templates', 'exportFormats', 'languages', 'free'] as const;
 
-/**
- * StatsSection component/function.
- * Handles core logic or rendering for this module.
- */
 export function StatsSection() {
   
   return (

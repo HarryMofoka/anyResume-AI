@@ -31,10 +31,6 @@ function applyBrand(brand: Brand) {
   }
 }
 
-/**
- * BrandProvider component/function.
- * Handles core logic or rendering for this module.
- */
 export function BrandProvider({ children }: { children: ReactNode }) {
   const [brand, setBrandState] = useState<Brand>('mint');
 
@@ -61,10 +57,6 @@ export function BrandProvider({ children }: { children: ReactNode }) {
   return <BrandContext.Provider value={{ brand, setBrand }}>{children}</BrandContext.Provider>;
 }
 
-/**
- * useBrand component/function.
- * Handles core logic or rendering for this module.
- */
 export function useBrand() {
   const ctx = useContext(BrandContext);
   if (!ctx) throw new Error('useBrand must be used within BrandProvider');

@@ -14,10 +14,6 @@ interface AIInputProps {
   onModelChange: (model: string) => void;
 }
 
-/**
- * AIInput component/function.
- * Handles core logic or rendering for this module.
- */
 export function AIInput({ input, onChange, onSubmit, isLoading, models, selectedModel, onModelChange }: AIInputProps) {
   
   return (
@@ -33,7 +29,7 @@ export function AIInput({ input, onChange, onSubmit, isLoading, models, selected
           onKeyDown={(e) => {
             if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
               e.preventDefault();
-              const form = e.currentTarget.closes"form";
+              const form = e.currentTarget.closest("form");
               if (form) form.requestSubmit();
             }
           }}

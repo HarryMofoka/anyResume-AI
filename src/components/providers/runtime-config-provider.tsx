@@ -8,10 +8,6 @@ interface RuntimeConfig {
 
 const RuntimeConfigContext = createContext<RuntimeConfig>({ authEnabled: false });
 
-/**
- * RuntimeConfigProvider component/function.
- * Handles core logic or rendering for this module.
- */
 export function RuntimeConfigProvider({
   children,
   authEnabled,
@@ -26,10 +22,6 @@ export function RuntimeConfigProvider({
   );
 }
 
-/**
- * useRuntimeConfig component/function.
- * Handles core logic or rendering for this module.
- */
 export function useRuntimeConfig() {
   return useContext(RuntimeConfigContext);
 }

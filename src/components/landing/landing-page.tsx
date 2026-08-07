@@ -6,10 +6,6 @@ import { StatsSection } from './stats-section';
 import { CTASection } from './cta-section';
 import { LandingFooter } from './landing-footer';
 
-/**
- * LandingPage component/function.
- * Handles core logic or rendering for this module.
- */
 export function LandingPage() {
   return (
     <div className="min-h-screen bg-white dark:bg-zinc-950">

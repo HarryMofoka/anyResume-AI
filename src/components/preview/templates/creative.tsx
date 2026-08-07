@@ -20,10 +20,6 @@ import { QrCodesPreview } from '../qr-codes-preview';
 const GRADIENT = 'linear-gradient(135deg, #7c3aed 0%, #f97316 100%)';
 const PRIMARY = '#7c3aed';
 
-/**
- * CreativeTemplate component/function.
- * Handles core logic or rendering for this module.
- */
 export function CreativeTemplate({ resume }: { resume: Resume }) {
   const personalInfo = resume.sections.find((s) => s.type === 'personal_info');
   const pi = (personalInfo?.content || {}) as PersonalInfoContent;

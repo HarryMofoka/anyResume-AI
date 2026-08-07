@@ -2,7 +2,7 @@
  * APP_NAME component/function.
  * Handles core logic or rendering for this module.
  */
-export const APP_NAME = 'JadeAI';
+export const APP_NAME = 'anyResume-AI';
 
 /**
  * SECTION_TYPES component/function.

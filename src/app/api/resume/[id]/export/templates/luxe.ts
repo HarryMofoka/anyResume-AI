@@ -91,10 +91,6 @@ function buildLuxeSectionContent(section: Section, lang: string): string {
   return '';
 }
 
-/**
- * buildLuxeHtml component/function.
- * Handles core logic or rendering for this module.
- */
 export function buildLuxeHtml(resume: ResumeWithSections): string {
   const pi = getPersonalInfo(resume);
   const sections = visibleSections(resume);

@@ -11,10 +11,6 @@ interface MessageInputProps {
   onSubmit: (e: React.FormEvent<HTMLFormElement>) => void;
 }
 
-/**
- * MessageInput component/function.
- * Handles core logic or rendering for this module.
- */
 export function MessageInput({ input, isLoading, onChange, onSubmit }: MessageInputProps) {
   
   return (

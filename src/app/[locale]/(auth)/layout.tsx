@@ -1,10 +1,6 @@
 import Image from 'next/image';
 import Link from "next/link";
 
-/**
- * AuthLayout component/function.
- * Handles core logic or rendering for this module.
- */
 export default function AuthLayout({
   children,
 }: {

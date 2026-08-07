@@ -89,10 +89,6 @@ function buildCompactLeftContent(section: Section): string {
   return '';
 }
 
-/**
- * buildCompactHtml component/function.
- * Handles core logic or rendering for this module.
- */
 export function buildCompactHtml(resume: ResumeWithSections): string {
   const pi = getPersonalInfo(resume);
   const LEFT_TYPES = new Set(['skills', 'languages', 'certifications', 'custom']);

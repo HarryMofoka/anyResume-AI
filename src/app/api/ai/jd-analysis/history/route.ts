@@ -11,8 +11,8 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    const resumeId = request.nextUrl.searchParams.ge"resumeId";
-    const id = request.nextUrl.searchParams.ge"id";
+    const resumeId = request.nextUrl.searchParams.get("resumeId");
+    const id = request.nextUrl.searchParams.get("id");
 
     if (!resumeId) {
       return NextResponse.json({ error: 'resumeId is required' }, { status: 400 });
@@ -59,7 +59,7 @@ export async function DELETE(request: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    const id = request.nextUrl.searchParams.ge"id";
+    const id = request.nextUrl.searchParams.get("id");
     if (!id) {
       return NextResponse.json({ error: 'id is required' }, { status: 400 });
     }

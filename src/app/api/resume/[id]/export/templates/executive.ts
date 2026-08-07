@@ -74,10 +74,6 @@ function buildExecutiveSectionContent(section: Section, lang: string): string {
   return '';
 }
 
-/**
- * buildExecutiveHtml component/function.
- * Handles core logic or rendering for this module.
- */
 export function buildExecutiveHtml(resume: ResumeWithSections): string {
   const pi = getPersonalInfo(resume);
   const sections = visibleSections(resume);

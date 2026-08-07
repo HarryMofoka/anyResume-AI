@@ -8,10 +8,6 @@ import { QrCodesPreview } from '../qr-codes-preview';
 const SLATE_800 = '#1e293b';
 const GOLD = '#c4a747';
 
-/**
- * FinanceTemplate component/function.
- * Handles core logic or rendering for this module.
- */
 export function FinanceTemplate({ resume }: { resume: Resume }) {
   const personalInfo = resume.sections.find((s) => s.type === 'personal_info');
   const pi = (personalInfo?.content || {}) as PersonalInfoContent;

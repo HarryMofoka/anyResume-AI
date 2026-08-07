@@ -8,10 +8,6 @@ import { QrCodesPreview } from '../qr-codes-preview';
 const BLUE_GRAY = '#475569';
 const ACCENT = '#3b82f6';
 
-/**
- * TimelineTemplate component/function.
- * Handles core logic or rendering for this module.
- */
 export function TimelineTemplate({ resume }: { resume: Resume }) {
   const personalInfo = resume.sections.find((s) => s.type === 'personal_info');
   const pi = (personalInfo?.content || {}) as PersonalInfoContent;

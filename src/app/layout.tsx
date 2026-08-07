@@ -4,11 +4,10 @@ import './globals.css';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
 
-const appName = process.env.APP_NAME || 'JadeAI';
+const appName = process.env.APP_NAME || 'anyResume-AI';
 
 /**
- * metadata component/function.
- * Handles core logic or rendering for this module.
+ * Root metadata configuration for the application.
  */
 export const metadata: Metadata = {
   title: `${appName} - AI Resume Builder`,
@@ -19,8 +18,7 @@ export const metadata: Metadata = {
 };
 
 /**
- * RootLayout component/function.
- * Handles core logic or rendering for this module.
+ * Root layout component wrapping all pages with standard fonts and theme hydration.
  */
 export default function RootLayout({
   children,

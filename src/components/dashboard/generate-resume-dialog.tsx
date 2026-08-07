@@ -28,10 +28,6 @@ interface GenerateResumeDialogProps {
 
 type GenerateState = 'form' | 'generating' | 'success' | 'error';
 
-/**
- * GenerateResumeDialog component/function.
- * Handles core logic or rendering for this module.
- */
 export function GenerateResumeDialog({ open, onOpenChange, onCreated }: GenerateResumeDialogProps) {
     const tGlobal = useTranslations();
     const router = useRouter();
@@ -251,7 +247,7 @@ export function GenerateResumeDialog({ open, onOpenChange, onCreated }: Generate
             <div className="flex flex-col items-center justify-center py-6 text-center">
               <AlertTriangle className="h-8 w-8 text-red-500 mb-3" />
               <p className="text-sm font-medium text-red-600 dark:text-red-400">
-                {error || "Failed to generate resume. Please try again."
+                {error || "Failed to generate resume. Please try again."}
               </p>
             </div>
           )}

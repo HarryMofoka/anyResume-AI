@@ -93,10 +93,6 @@ function buildMetroSectionContent(section: Section, lang: string): string {
   return '';
 }
 
-/**
- * buildMetroHtml component/function.
- * Handles core logic or rendering for this module.
- */
 export function buildMetroHtml(resume: ResumeWithSections): string {
   const pi = getPersonalInfo(resume);
   const sections = visibleSections(resume);

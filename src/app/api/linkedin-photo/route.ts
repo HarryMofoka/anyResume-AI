@@ -1,9 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
 
-/**
- * maxDuration component/function.
- * Handles core logic or rendering for this module.
- */
 export const maxDuration = 60;
 
 const GEMINI_ENDPOINT =

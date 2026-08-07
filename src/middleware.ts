@@ -38,10 +38,6 @@ export default async function middleware(request: NextRequest) {
   return NextResponse.next();
 }
 
-/**
- * config component/function.
- * Handles core logic or rendering for this module.
- */
 export const config = {
   matcher: [
     /*

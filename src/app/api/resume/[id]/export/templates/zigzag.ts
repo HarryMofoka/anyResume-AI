@@ -82,10 +82,6 @@ function buildZigzagSectionContent(section: Section, lang: string = 'en'): strin
   return '';
 }
 
-/**
- * buildZigzagHtml component/function.
- * Handles core logic or rendering for this module.
- */
 export function buildZigzagHtml(resume: ResumeWithSections): string {
   const pi = getPersonalInfo(resume);
   const sections = visibleSections(resume);

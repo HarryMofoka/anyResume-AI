@@ -20,10 +20,6 @@ import { QrCodesPreview } from '../qr-codes-preview';
 const BLUE = '#0066cc';
 const TEAL = '#0d9488';
 
-/**
- * CleanTemplate component/function.
- * Handles core logic or rendering for this module.
- */
 export function CleanTemplate({ resume }: { resume: Resume }) {
   const personalInfo = resume.sections.find((s) => s.type === 'personal_info');
   const pi = (personalInfo?.content || {}) as PersonalInfoContent;

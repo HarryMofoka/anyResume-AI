@@ -111,10 +111,6 @@ function TemplateCard({ template, label }: { template: string; label: string }) 
   );
 }
 
-/**
- * TemplateShowcaseSection component/function.
- * Handles core logic or rendering for this module.
- */
 export function TemplateShowcaseSection() {
     const tGlobal = useTranslations();
 

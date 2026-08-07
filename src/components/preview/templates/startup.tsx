@@ -8,10 +8,6 @@ import { QrCodesPreview } from '../qr-codes-preview';
 const PURPLE = '#6366f1';
 const CYAN = '#06b6d4';
 
-/**
- * StartupTemplate component/function.
- * Handles core logic or rendering for this module.
- */
 export function StartupTemplate({ resume }: { resume: Resume }) {
   const personalInfo = resume.sections.find((s) => s.type === 'personal_info');
   const pi = (personalInfo?.content || {}) as PersonalInfoContent;

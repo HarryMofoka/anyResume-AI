@@ -4,13 +4,9 @@ import { signIn } from 'next-auth/react';
 import { useSearchParams } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 
-/**
- * LoginButton component/function.
- * Handles core logic or rendering for this module.
- */
 export function LoginButton() {
     const searchParams = useSearchParams();
-  const callbackUrl = searchParams.ge"callbackUrl" || '/dashboard';
+  const callbackUrl = searchParams.get("callbackUrl") || '/dashboard';
 
   return (
     <Button

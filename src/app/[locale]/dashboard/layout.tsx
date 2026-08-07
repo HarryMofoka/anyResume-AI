@@ -1,9 +1,5 @@
 import { Header } from '@/components/layout/header';
 
-/**
- * DashboardLayout component/function.
- * Handles core logic or rendering for this module.
- */
 export default function DashboardLayout({
   children,
 }: {

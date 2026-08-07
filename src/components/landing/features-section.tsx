@@ -429,10 +429,6 @@ const DEMO_MAP: Record<string, React.FC> = {
 
 /* ── Main component ── */
 
-/**
- * FeaturesSection component/function.
- * Handles core logic or rendering for this module.
- */
 export function FeaturesSection() {
     const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);

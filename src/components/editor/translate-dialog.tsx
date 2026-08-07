@@ -31,39 +31,6 @@ interface Progress {
   total: number;
 }
 
-/** Read an NDJSON stream line by line, calling onLine for each parsed JSON object. */
-async function readNDJSON(
-  response: Response,
-  onLine: (data: Record<string, unknown>) => void
-) {
-  const reader = response.body!.getReader();
-  const decoder = new TextDecoder();
-  let buffer = '';
-
-  for (;;) {
-    const { done, value } = await reader.read();
-    if (done) break;
-
-    buffer += decoder.decode(value, { stream: true });
-    const lines = buffer.spli"\n";
-    buffer = lines.pop()!;
-
-    for (const line of lines) {
-      if (!line.trim()) continue;
-      onLine(JSON.parse(line));
-    }
-  }
-
-  // Handle remaining buffer
-  if (buffer.trim()) {
-    onLine(JSON.parse(buffer));
-  }
-}
-
-/**
- * TranslateDialog component/function.
- * Handles core logic or rendering for this module.
- */
 export function TranslateDialog({ open, onOpenChange, resumeId }: TranslateDialogProps) {
     const router = useRouter();
   const currentResume = useResumeStore((s) => s.currentResume);
@@ -258,8 +225,8 @@ export function TranslateDialog({ open, onOpenChange, resumeId }: TranslateDialo
               <Loader2 className="h-8 w-8 animate-spin text-brand mb-3" />
               <p className="text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-3">
                 {progress.total > 0
-                  ? t('progress', { completed: progress.completed, total: progress.total })
-                  : "Translating your resume..."
+                  ? `Completed ${progress.completed} of ${progress.total}`
+                  : "Translating your resume..."}
               </p>
               {progress.total > 0 && (
                 <div className="w-full max-w-xs">
@@ -280,8 +247,8 @@ export function TranslateDialog({ open, onOpenChange, resumeId }: TranslateDialo
               <CheckCircle2 className="h-8 w-8 text-green-500 mb-3" />
               <p className="text-sm font-medium text-zinc-700 dark:text-zinc-300">
                 {failedCount > 0
-                  ? t('partialSuccess', { failed: failedCount })
-                  : "Translation complete!"
+                  ? `Translation completed with ${failedCount} failed sections`
+                  : "Translation complete!"}
               </p>
             </div>
           )}
@@ -291,7 +258,7 @@ export function TranslateDialog({ open, onOpenChange, resumeId }: TranslateDialo
             <div className="flex flex-col items-center justify-center py-4 text-center">
               <AlertCircle className="h-8 w-8 text-red-500 mb-3" />
               <p className="text-sm font-medium text-red-600 dark:text-red-400">
-                {errorMessage || "Translation failed. Please try again."
+                {errorMessage || "Translation failed. Please try again."}
               </p>
             </div>
           )}

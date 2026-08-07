@@ -16,10 +16,6 @@ interface Props {
   onUpdate: (content: Partial<ProjectsContent>) => void;
 }
 
-/**
- * ProjectsSection component/function.
- * Handles core logic or rendering for this module.
- */
 export function ProjectsSection({ section, onUpdate }: Props) {
     const content = section.content as ProjectsContent;
   const items = Array.isArray(content.items) ? content.items : [];

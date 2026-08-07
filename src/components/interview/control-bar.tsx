@@ -14,10 +14,6 @@ interface ControlBarProps {
   onEndRound: () => void;
 }
 
-/**
- * useInterviewControls component/function.
- * Handles core logic or rendering for this module.
- */
 export function useInterviewControls({ sessionId, roundId, lastAssistantMessageId, isLoading, onTriggerAI, onEndRound }: ControlBarProps) {
       const { markedMessages, toggleMark, addHinted, addSkipped } = useInterviewStore();
   const isMarked = lastAssistantMessageId ? markedMessages.has(lastAssistantMessageId) : false;
@@ -82,7 +78,7 @@ export function useInterviewControls({ sessionId, roundId, lastAssistantMessageI
       </Button>
       <Button variant="ghost" size="sm" className="h-7 gap-1 rounded-lg px-2 text-xs text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100" onClick={handleMark} disabled={!lastAssistantMessageId}>
         {isMarked ? <BookmarkCheck className="h-3 w-3" /> : <Bookmark className="h-3 w-3" />}
-        <span className="hidden sm:inline">{isMarked ? "Unmark" : "Mark for Review"</span>
+        <span className="hidden sm:inline">{isMarked ? "Unmark" : "Mark for Review"}</span>
       </Button>
       <div className="mx-1 h-4 w-px bg-zinc-200 dark:bg-zinc-700" />
       <Button variant="ghost" size="sm" className="h-7 gap-1 rounded-lg px-2 text-xs text-red-500 hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-950" onClick={handleEndRound} disabled={isLoading}>

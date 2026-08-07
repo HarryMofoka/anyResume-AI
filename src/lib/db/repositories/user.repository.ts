@@ -37,7 +37,7 @@ export const userRepository = {
     });
 
     // Clone demo user's resumes, or create a sample if seed hasn't run
-    const demoUser = await this.findByFingerprin"demo-fingerprint";
+    const demoUser = await this.findByFingerprint('demo-fingerprint');
     if (demoUser) {
       const demoResumes = await db.select().from(resumes).where(eq(resumes.userId, demoUser.id));
       for (const r of demoResumes) {

@@ -37,10 +37,6 @@ const AI_PROVIDERS: { value: AIProvider; label: string }[] = [
   { value: 'gemini', label: 'Google Gemini' },
 ];
 
-/**
- * SettingsDialog component/function.
- * Handles core logic or rendering for this module.
- */
 export function SettingsDialog() {
     const tCommon = useTranslations('common');
     const router = useRouter();
@@ -60,6 +56,9 @@ export function SettingsDialog() {
     setAIModel,
     setAutoSave,
     setAutoSaveInterval,
+    totalTokensUsed,
+    estimatedSpendUSD,
+    resetAIUsage,
     hydrate,
     _hydrated,
   } = useSettingsStore();
@@ -230,7 +229,7 @@ export function SettingsDialog() {
                     aria-expanded={modelOpen}
                     className="w-full justify-between cursor-pointer font-normal"
                   >
-                    <span className="truncate">{aiModel || "Enter model name..."</span>
+                    <span className="truncate">{aiModel || "Enter model name..."}</span>
                     <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
                   </Button>
                 </PopoverTrigger>
@@ -241,7 +240,7 @@ export function SettingsDialog() {
                       ref={modelSearchRef}
                       value={modelSearch}
                       onChange={(e) => setModelSearch(e.target.value)}
-                      placeholder={tCommon('search')}
+                      placeholder={"Search..."}
                       className="h-8 border-0 p-0 shadow-none focus-visible:ring-0"
                     />
                   </div>
@@ -251,7 +250,7 @@ export function SettingsDialog() {
                     {modelsFetching && (
                       <div className="flex items-center justify-center py-4 text-sm text-zinc-400">
                         <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                        {tCommon('loading')}
+                        {"Loading..."}
                       </div>
                     )}
 
@@ -294,6 +293,30 @@ export function SettingsDialog() {
                   </div>
                 </PopoverContent>
               </Popover>
+            </div>
+
+            {/* AI Usage & Spend Tracking */}
+            <div className="rounded-lg border border-zinc-200 bg-zinc-50/50 p-3 dark:border-zinc-800 dark:bg-zinc-900/50 space-y-2">
+              <div className="flex items-center justify-between text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+                <span>AI Usage & Estimated Spend</span>
+                <button
+                  type="button"
+                  onClick={() => resetAIUsage()}
+                  className="text-xs text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 underline cursor-pointer"
+                >
+                  Reset Usage
+                </button>
+              </div>
+              <div className="grid grid-cols-2 gap-3 text-xs">
+                <div className="rounded border bg-white p-2 text-center dark:bg-zinc-800 dark:border-zinc-700">
+                  <div className="text-zinc-400 text-[10px]">Tokens Consumed</div>
+                  <div className="font-semibold text-zinc-900 dark:text-zinc-100 text-sm mt-0.5">{totalTokensUsed.toLocaleString()}</div>
+                </div>
+                <div className="rounded border bg-white p-2 text-center dark:bg-zinc-800 dark:border-zinc-700">
+                  <div className="text-zinc-400 text-[10px]">Est. Cost (USD)</div>
+                  <div className="font-semibold text-emerald-600 dark:text-emerald-400 text-sm mt-0.5">${estimatedSpendUSD.toFixed(4)}</div>
+                </div>
+              </div>
             </div>
           </TabsContent>
 

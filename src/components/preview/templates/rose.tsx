@@ -22,10 +22,6 @@ const ACCENT = '#be185d';
 const ROSE_50 = '#fff1f2';
 const ROSE_100 = '#ffe4e6';
 
-/**
- * RoseTemplate component/function.
- * Handles core logic or rendering for this module.
- */
 export function RoseTemplate({ resume }: { resume: Resume }) {
   const personalInfo = resume.sections.find((s) => s.type === 'personal_info');
   const pi = (personalInfo?.content || {}) as PersonalInfoContent;

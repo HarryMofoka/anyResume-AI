@@ -76,10 +76,6 @@ function buildModernSectionContent(section: Section, lang: string = 'en'): strin
   return '';
 }
 
-/**
- * buildModernHtml component/function.
- * Handles core logic or rendering for this module.
- */
 export function buildModernHtml(resume: ResumeWithSections): string {
   const pi = getPersonalInfo(resume);
   const sections = visibleSections(resume);

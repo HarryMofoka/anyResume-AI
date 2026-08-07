@@ -4,10 +4,6 @@ import { useAuth } from '@/hooks/use-auth';
 import { User } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 
-/**
- * UserAvatar component/function.
- * Handles core logic or rendering for this module.
- */
 export function UserAvatar({ className }: { className?: string }) {
   const { user } = useAuth();
 

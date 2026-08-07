@@ -19,10 +19,6 @@ interface CustomInterviewerDialogProps {
   trigger: React.ReactNode;
 }
 
-/**
- * CustomInterviewerDialog component/function.
- * Handles core logic or rendering for this module.
- */
 export function CustomInterviewerDialog({ onAdd, trigger }: CustomInterviewerDialogProps) {
     const [open, setOpen] = useState(false);
   const [name, setName] = useState('');

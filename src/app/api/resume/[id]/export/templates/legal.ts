@@ -94,10 +94,6 @@ function buildLegalSectionContent(section: Section, lang: string = 'en'): string
   return buildClassicSectionContent(section);
 }
 
-/**
- * buildLegalHtml component/function.
- * Handles core logic or rendering for this module.
- */
 export function buildLegalHtml(resume: ResumeWithSections): string {
   const pi = getPersonalInfo(resume);
   const sections = visibleSections(resume);

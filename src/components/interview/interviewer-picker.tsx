@@ -11,12 +11,8 @@ interface InterviewerPickerProps {
   onChange: (selected: InterviewerConfig[]) => void;
 }
 
-/**
- * InterviewerPicker component/function.
- * Handles core logic or rendering for this module.
- */
 export function InterviewerPicker({ selected, onChange }: InterviewerPickerProps) {
-     as 'zh' | 'en';
+  const locale = 'en';
   const presets = getPresetInterviewers(locale);
 
   const allInterviewers = [

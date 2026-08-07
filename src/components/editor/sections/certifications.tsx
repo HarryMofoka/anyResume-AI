@@ -13,10 +13,6 @@ interface Props {
   onUpdate: (content: Partial<CertificationsContent>) => void;
 }
 
-/**
- * CertificationsSection component/function.
- * Handles core logic or rendering for this module.
- */
 export function CertificationsSection({ section, onUpdate }: Props) {
     const content = section.content as CertificationsContent;
   const items = Array.isArray(content.items) ? content.items : [];

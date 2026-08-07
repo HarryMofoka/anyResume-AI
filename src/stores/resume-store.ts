@@ -25,10 +25,6 @@ interface ResumeStore {
   reset: () => void;
 }
 
-/**
- * useResumeStore component/function.
- * Handles core logic or rendering for this module.
- */
 export const useResumeStore = create<ResumeStore>((set, get) => ({
   currentResume: null,
   sections: [],

@@ -20,10 +20,6 @@ import { QrCodesPreview } from '../qr-codes-preview';
 const PRIMARY = '#4f46e5';
 const VIOLET = '#7c3aed';
 
-/**
- * MaterialTemplate component/function.
- * Handles core logic or rendering for this module.
- */
 export function MaterialTemplate({ resume }: { resume: Resume }) {
   const personalInfo = resume.sections.find((s) => s.type === 'personal_info');
   const pi = (personalInfo?.content || {}) as PersonalInfoContent;

@@ -8,10 +8,6 @@ interface Props {
   onUpdate: (content: Partial<SummaryContent>) => void;
 }
 
-/**
- * SummarySection component/function.
- * Handles core logic or rendering for this module.
- */
 export function SummarySection({ section, onUpdate }: Props) {
     const content = section.content as SummaryContent;
 

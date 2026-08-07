@@ -21,10 +21,6 @@ const PRIMARY = '#18181b';
 const ACCENT = '#6366f1';
 const CARD_BG = '#fafafa';
 
-/**
- * CardTemplate component/function.
- * Handles core logic or rendering for this module.
- */
 export function CardTemplate({ resume }: { resume: Resume }) {
   const personalInfo = resume.sections.find((s) => s.type === 'personal_info');
   const pi = (personalInfo?.content || {}) as PersonalInfoContent;

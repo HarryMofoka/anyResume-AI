@@ -44,10 +44,6 @@ const initialState = {
   isGeneratingReport: false,
 };
 
-/**
- * useInterviewStore component/function.
- * Handles core logic or rendering for this module.
- */
 export const useInterviewStore = create<InterviewStore>((set, get) => ({
   ...initialState,
 

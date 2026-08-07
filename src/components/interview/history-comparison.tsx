@@ -17,10 +17,6 @@ interface HistoryComparisonProps {
   currentReport: InterviewReport;
 }
 
-/**
- * HistoryComparison component/function.
- * Handles core logic or rendering for this module.
- */
 export function HistoryComparison({ currentReport }: HistoryComparisonProps) {
     const [stats, setStats] = useState<HistoryStats | null>(null);
 

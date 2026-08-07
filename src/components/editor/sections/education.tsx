@@ -15,10 +15,6 @@ interface Props {
   onUpdate: (content: Partial<EducationContent>) => void;
 }
 
-/**
- * EducationSection component/function.
- * Handles core logic or rendering for this module.
- */
 export function EducationSection({ section, onUpdate }: Props) {
     const content = section.content as EducationContent;
   const items = Array.isArray(content.items) ? content.items : [];

@@ -15,19 +15,11 @@ interface TourStore {
   dismiss: () => void;
 }
 
-/**
- * hasCompletedTour component/function.
- * Handles core logic or rendering for this module.
- */
 export function hasCompletedTour(tourId: string): boolean {
   if (typeof window === 'undefined') return true;
   return localStorage.getItem(storageKey(tourId)) === '1';
 }
 
-/**
- * useTourStore component/function.
- * Handles core logic or rendering for this module.
- */
 export const useTourStore = create<TourStore>((set, get) => ({
   isActive: false,
   activeTourId: null,

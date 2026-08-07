@@ -9,10 +9,6 @@ const OPTIONS: { id: Brand; swatch: string }[] = [
   { id: 'pink', swatch: '#ec4899' },
 ];
 
-/**
- * BrandSwitcher component/function.
- * Handles core logic or rendering for this module.
- */
 export function BrandSwitcher() {
   const { brand, setBrand } = useBrand();
   

@@ -6,10 +6,6 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { useSettingsStore, getAIHeaders } from '@/stores/settings-store';
 import type { InterviewReport, InterviewSession } from '@/types/interview';
 
-/**
- * ReportPage component/function.
- * Handles core logic or rendering for this module.
- */
 export default function ReportPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
   const [report, setReport] = useState<InterviewReport | null>(null);

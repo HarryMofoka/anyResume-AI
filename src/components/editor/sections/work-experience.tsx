@@ -16,10 +16,6 @@ interface Props {
   onUpdate: (content: Partial<WorkExperienceContent>) => void;
 }
 
-/**
- * WorkExperienceSection component/function.
- * Handles core logic or rendering for this module.
- */
 export function WorkExperienceSection({ section, onUpdate }: Props) {
     const content = section.content as WorkExperienceContent;
   const items = Array.isArray(content.items) ? content.items : [];

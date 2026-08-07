@@ -22,10 +22,6 @@ const YELLOW = '#eab308';
 const RED_B = '#dc2626';
 const TEXT = '#18181b';
 
-/**
- * BerlinTemplate component/function.
- * Handles core logic or rendering for this module.
- */
 export function BerlinTemplate({ resume }: { resume: Resume }) {
   const personalInfo = resume.sections.find((s) => s.type === 'personal_info');
   const pi = (personalInfo?.content || {}) as PersonalInfoContent;

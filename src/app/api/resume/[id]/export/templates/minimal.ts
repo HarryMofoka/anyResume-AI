@@ -75,10 +75,6 @@ function buildMinimalSectionContent(section: Section, lang: string = 'en'): stri
   return '';
 }
 
-/**
- * buildMinimalHtml component/function.
- * Handles core logic or rendering for this module.
- */
 export function buildMinimalHtml(resume: ResumeWithSections): string {
   const pi = getPersonalInfo(resume);
   const sections = visibleSections(resume);

@@ -1,7 +1,3 @@
-/**
- * EditorLayout component/function.
- * Handles core logic or rendering for this module.
- */
 export default function EditorLayout({
   children,
 }: {

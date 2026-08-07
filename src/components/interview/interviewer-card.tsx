@@ -46,10 +46,6 @@ interface InterviewerCardProps {
   index?: number;
 }
 
-/**
- * InterviewerCard component/function.
- * Handles core logic or rendering for this module.
- */
 export function InterviewerCard({ interviewer, selected, onToggle, index }: InterviewerCardProps) {
     const type = interviewer.type.startsWith('custom_') ? 'custom' : interviewer.type;
   const gradient = AVATAR_GRADIENTS[type] || 'from-zinc-500 to-zinc-400';

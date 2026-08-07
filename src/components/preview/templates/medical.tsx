@@ -9,10 +9,6 @@ const TEAL_800 = '#115e59';
 const TEAL_500 = '#0d9488';
 const TEAL_50 = '#f0fdfa';
 
-/**
- * MedicalTemplate component/function.
- * Handles core logic or rendering for this module.
- */
 export function MedicalTemplate({ resume }: { resume: Resume }) {
   const personalInfo = resume.sections.find((s) => s.type === 'personal_info');
   const pi = (personalInfo?.content || {}) as PersonalInfoContent;

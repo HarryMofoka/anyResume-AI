@@ -1,41 +1,29 @@
 'use client';
 
-import { useRouter, usePathname } from "next/navigation";
-import { locales, localeNames } from '@/i18n/config';
-import { Globe } from 'lucide-react';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
+import { Cpu } from 'lucide-react';
+import { useSettingsStore } from '@/stores/settings-store';
+import { useUIStore } from '@/stores/ui-store';
+import { Badge } from '@/components/ui/badge';
 
-/**
- * LocaleSwitcher component/function.
- * Handles core logic or rendering for this module.
- */
-export function LocaleSwitcher() {
-    const router = useRouter();
-  const pathname = usePathname();
-
-  function onValueChange(newLocale: string) {
-    router.replace(pathname, { locale: newLocale });
-  }
+export function AIModelBadge() {
+  const { aiProvider, aiModel } = useSettingsStore();
+  const openModal = useUIStore((s) => s.openModal);
 
   return (
-    <Select value={locale} onValueChange={onValueChange}>
-      <SelectTrigger className="w-auto gap-1.5 border-none bg-transparent px-2 text-sm shadow-none">
-        <Globe className="h-4 w-4 text-zinc-500" />
-        <SelectValue />
-      </SelectTrigger>
-      <SelectContent>
-        {locales.map((loc) => (
-          <SelectItem key={loc} value={loc}>
-            {localeNames[loc]}
-          </SelectItem>
-        ))}
-      </SelectContent>
-    </Select>
+    <button
+      type="button"
+      onClick={() => openModal('settings')}
+      className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 bg-zinc-50 px-2.5 py-1 text-xs font-medium text-zinc-700 transition-colors hover:bg-zinc-100 hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 cursor-pointer"
+      title="Click to change AI Model & Settings"
+    >
+      <Cpu className="h-3.5 w-3.5 text-emerald-500" />
+      <span className="capitalize">{aiProvider}</span>
+      <span className="text-zinc-400">/</span>
+      <span className="font-mono text-[11px] text-zinc-600 dark:text-zinc-400">{aiModel}</span>
+    </button>
   );
+}
+
+export function LocaleSwitcher() {
+  return <AIModelBadge />;
 }

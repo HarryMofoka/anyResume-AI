@@ -2,10 +2,6 @@
 
 import { useState, useCallback } from 'react';
 
-/**
- * usePdfExport component/function.
- * Handles core logic or rendering for this module.
- */
 export function usePdfExport() {
   const [isExporting, setIsExporting] = useState(false);
 
@@ -26,7 +22,7 @@ export function usePdfExport() {
 
       const blob = await res.blob();
       const url = URL.createObjectURL(blob);
-      const a = document.createElemen"a";
+      const a = document.createElement("a");
       a.href = url;
       a.download = `${title || 'resume'}.pdf`;
       document.body.appendChild(a);

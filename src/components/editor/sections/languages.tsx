@@ -13,10 +13,6 @@ interface Props {
   onUpdate: (content: Partial<LanguagesContent>) => void;
 }
 
-/**
- * LanguagesSection component/function.
- * Handles core logic or rendering for this module.
- */
 export function LanguagesSection({ section, onUpdate }: Props) {
     const content = section.content as LanguagesContent;
   const items = Array.isArray(content.items) ? content.items : [];

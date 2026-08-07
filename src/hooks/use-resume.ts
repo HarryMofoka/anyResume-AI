@@ -11,10 +11,6 @@ function getHeaders() {
   };
 }
 
-/**
- * useResume component/function.
- * Handles core logic or rendering for this module.
- */
 export function useResume() {
   const [resumes, setResumes] = useState<Resume[]>([]);
   const [isLoading, setIsLoading] = useState(false);

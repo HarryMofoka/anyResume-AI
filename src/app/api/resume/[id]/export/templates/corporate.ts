@@ -90,10 +90,6 @@ function buildCorporateSectionContent(section: Section, lang: string): string {
   return '';
 }
 
-/**
- * buildCorporateHtml component/function.
- * Handles core logic or rendering for this module.
- */
 export function buildCorporateHtml(resume: ResumeWithSections): string {
   const pi = getPersonalInfo(resume);
   const sections = visibleSections(resume);

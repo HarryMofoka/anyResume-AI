@@ -12,10 +12,6 @@ interface UseInterviewChatOptions {
   selectedModel?: string;
 }
 
-/**
- * useInterviewChat component/function.
- * Handles core logic or rendering for this module.
- */
 export function useInterviewChat({ sessionId, roundId, selectedModel }: UseInterviewChatOptions) {
   const [input, setInput] = useState('');
     const modelRef = useRef(selectedModel);
@@ -69,7 +65,7 @@ export function useInterviewChat({ sessionId, roundId, selectedModel }: UseInter
       e.preventDefault();
       if (!input.trim() || isLoading) return;
       sendMessage({ text: input });
-      setInpu"";
+      setInput('');
     },
     [input, sendMessage, isLoading]
   );

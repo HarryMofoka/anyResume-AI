@@ -21,10 +21,6 @@ const PRIMARY = '#1e293b';
 const ACCENT = '#8b5cf6';
 const ALT_BG = '#f5f3ff';
 
-/**
- * ZigzagTemplate component/function.
- * Handles core logic or rendering for this module.
- */
 export function ZigzagTemplate({ resume }: { resume: Resume }) {
   const personalInfo = resume.sections.find((s) => s.type === 'personal_info');
   const pi = (personalInfo?.content || {}) as PersonalInfoContent;

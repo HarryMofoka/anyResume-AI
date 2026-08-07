@@ -11,10 +11,6 @@ import type {
 } from '@/types/resume';
 import { safe, type ResumeWithSections } from './utils';
 
-/**
- * generatePlainText component/function.
- * Handles core logic or rendering for this module.
- */
 export function generatePlainText(resume: ResumeWithSections): string {
   const lines: string[] = [];
 

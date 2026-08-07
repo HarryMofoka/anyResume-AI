@@ -12,10 +12,6 @@ const BODY_TEXT = '#334155';
 const RULE_COLOR = '#cbd5e1';
 const LIGHT_BG = '#f1f5f9';
 
-/**
- * EngineerTemplate component/function.
- * Handles core logic or rendering for this module.
- */
 export function EngineerTemplate({ resume }: { resume: Resume }) {
   const personalInfo = resume.sections.find((s) => s.type === 'personal_info');
   const pi = (personalInfo?.content || {}) as PersonalInfoContent;

@@ -225,10 +225,6 @@ function GrammarCheckResultView({ result, t }: { result: GrammarCheckResult; t: 
   );
 }
 
-/**
- * GrammarCheckDialog component/function.
- * Handles core logic or rendering for this module.
- */
 export function GrammarCheckDialog({ open, onOpenChange, resumeId }: GrammarCheckDialogProps) {
     const ct = useTranslations('common');
   const { setShowAiChat, setPendingAiMessage } = useEditorStore();
@@ -558,7 +554,7 @@ export function GrammarCheckDialog({ open, onOpenChange, resumeId }: GrammarChec
           <AlertDialogDescription>{"This action cannot be undone. The record will be permanently deleted."}</AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel className="cursor-pointer">{c"cancel"</AlertDialogCancel>
+          <AlertDialogCancel className="cursor-pointer">Cancel</AlertDialogCancel>
           <AlertDialogAction
             className="bg-red-600 hover:bg-red-700 cursor-pointer"
             onClick={() => {
@@ -566,7 +562,7 @@ export function GrammarCheckDialog({ open, onOpenChange, resumeId }: GrammarChec
               setDeleteToConfirm(null);
             }}
           >
-            {c"delete"
+            Delete
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

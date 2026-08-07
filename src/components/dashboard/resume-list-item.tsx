@@ -20,10 +20,6 @@ interface ResumeListItemProps {
   onRename: (title: string) => void;
 }
 
-/**
- * ResumeListItem component/function.
- * Handles core logic or rendering for this module.
- */
 export function ResumeListItem({ resume, onDelete, onDuplicate, onRename }: ResumeListItemProps) {
     const router = useRouter();
   const [isRenaming, setIsRenaming] = useState(false);

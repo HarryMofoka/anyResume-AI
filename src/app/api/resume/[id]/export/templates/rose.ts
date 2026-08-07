@@ -95,10 +95,6 @@ function buildRoseSectionContent(section: Section, lang: string = 'en'): string 
   return '';
 }
 
-/**
- * buildRoseHtml component/function.
- * Handles core logic or rendering for this module.
- */
 export function buildRoseHtml(resume: ResumeWithSections): string {
   const pi = getPersonalInfo(resume);
   const sections = visibleSections(resume);

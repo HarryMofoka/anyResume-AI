@@ -25,10 +25,6 @@ const BORDER = '#21262d';
 // Sidebar section types
 const SIDEBAR_TYPES = new Set(['skills', 'languages', 'certifications']);
 
-/**
- * CoderTemplate component/function.
- * Handles core logic or rendering for this module.
- */
 export function CoderTemplate({ resume }: { resume: Resume }) {
   const personalInfo = resume.sections.find((s) => s.type === 'personal_info');
   const pi = (personalInfo?.content || {}) as PersonalInfoContent;

@@ -148,10 +148,6 @@ interface EditorSidebarProps {
   onReorderSections: (sections: ResumeSection[]) => void;
 }
 
-/**
- * EditorSidebar component/function.
- * Handles core logic or rendering for this module.
- */
 export function EditorSidebar({ sections, onAddSection, onReorderSections }: EditorSidebarProps) {
     const { selectedSectionId, selectSection } = useEditorStore();
   const { updateSectionTitle } = useResumeStore();

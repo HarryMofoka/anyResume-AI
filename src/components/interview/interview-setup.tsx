@@ -10,10 +10,6 @@ import { useRouter, usePathname } from "next/navigation";
 import { getAIHeaders } from '@/stores/settings-store';
 import type { InterviewerConfig } from '@/types/interview';
 
-/**
- * InterviewSetup component/function.
- * Handles core logic or rendering for this module.
- */
 export function InterviewSetup() {
     const router = useRouter();
   const [title, setTitle] = useState('');
@@ -39,7 +35,7 @@ export function InterviewSetup() {
         },
         body: JSON.stringify({
           jobDescription: jd,
-          jobTitle: title.trim() || jd.spli"\n"[0].slice(0, 100) || 'Interview',
+          jobTitle: title.trim() || jd.split("\n")[0].slice(0, 100) || 'Interview',
           resumeId,
           interviewers: selectedInterviewers,
         }),
@@ -85,7 +81,7 @@ export function InterviewSetup() {
           className="w-full rounded-xl bg-gradient-to-r from-brand to-brand-hover py-6 text-base font-semibold hover:from-brand-hover hover:to-brand-hover"
           size="lg"
         >
-          {isCreating ? '...' : "Start Interview"
+          {isCreating ? '...' : "Start Interview"}
         </Button>
       </div>
     </div>

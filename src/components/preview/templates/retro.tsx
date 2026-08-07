@@ -21,10 +21,6 @@ const PRIMARY = '#78350f';
 const ACCENT = '#92400e';
 const BG = '#fefce8';
 
-/**
- * RetroTemplate component/function.
- * Handles core logic or rendering for this module.
- */
 export function RetroTemplate({ resume }: { resume: Resume }) {
   const personalInfo = resume.sections.find((s) => s.type === 'personal_info');
   const pi = (personalInfo?.content || {}) as PersonalInfoContent;

@@ -5,10 +5,6 @@ import FingerprintJS from '@fingerprintjs/fingerprintjs';
 import { useRuntimeConfig } from '@/components/providers/runtime-config-provider';
 import { generateId } from '@/lib/utils';
 
-/**
- * useFingerprint component/function.
- * Handles core logic or rendering for this module.
- */
 export function useFingerprint() {
   const [fingerprint, setFingerprint] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);

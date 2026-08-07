@@ -21,10 +21,6 @@ const PRIMARY = '#37352f';
 const ACCENT = '#2383e2';
 const SUBTLE_BG = '#f7f6f3';
 
-/**
- * BlocksTemplate component/function.
- * Handles core logic or rendering for this module.
- */
 export function BlocksTemplate({ resume }: { resume: Resume }) {
   const personalInfo = resume.sections.find((s) => s.type === 'personal_info');
   const pi = (personalInfo?.content || {}) as PersonalInfoContent;

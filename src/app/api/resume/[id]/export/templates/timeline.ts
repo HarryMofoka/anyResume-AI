@@ -91,10 +91,6 @@ function buildTimelineSectionContent(s: Section, lang: string): string {
   return '';
 }
 
-/**
- * buildTimelineHtml component/function.
- * Handles core logic or rendering for this module.
- */
 export function buildTimelineHtml(resume: ResumeWithSections): string {
   const pi = getPersonalInfo(resume);
   const sections = visibleSections(resume);

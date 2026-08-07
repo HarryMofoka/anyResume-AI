@@ -34,10 +34,6 @@ function formatStars(n: number): string {
   return n.toLocaleString('en-US');
 }
 
-/**
- * LandingHeader component/function.
- * Handles core logic or rendering for this module.
- */
 export function LandingHeader() {
     const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);

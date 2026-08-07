@@ -82,10 +82,6 @@ function buildRibbonSectionContent(section: Section, lang: string = 'en'): strin
   return '';
 }
 
-/**
- * buildRibbonHtml component/function.
- * Handles core logic or rendering for this module.
- */
 export function buildRibbonHtml(resume: ResumeWithSections): string {
   const pi = getPersonalInfo(resume);
   const sections = visibleSections(resume);

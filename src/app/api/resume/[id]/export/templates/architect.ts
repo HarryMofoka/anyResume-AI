@@ -94,10 +94,6 @@ function buildArchitectSectionContent(section: Section, lang: string = 'en'): st
   return buildClassicSectionContent(section);
 }
 
-/**
- * buildArchitectHtml component/function.
- * Handles core logic or rendering for this module.
- */
 export function buildArchitectHtml(resume: ResumeWithSections): string {
   const pi = getPersonalInfo(resume);
   const sections = visibleSections(resume);

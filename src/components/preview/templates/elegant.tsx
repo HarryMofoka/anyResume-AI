@@ -7,10 +7,6 @@ import { QrCodesPreview } from '../qr-codes-preview';
 
 const GOLD = '#d4af37';
 
-/**
- * ElegantTemplate component/function.
- * Handles core logic or rendering for this module.
- */
 export function ElegantTemplate({ resume }: { resume: Resume }) {
   const personalInfo = resume.sections.find((s) => s.type === 'personal_info');
   const pi = (personalInfo?.content || {}) as PersonalInfoContent;

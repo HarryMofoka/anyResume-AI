@@ -110,10 +110,6 @@ function buildSidebarMainContent(section: Section, lang: string = 'en'): string 
   return '';
 }
 
-/**
- * buildSidebarHtml component/function.
- * Handles core logic or rendering for this module.
- */
 export function buildSidebarHtml(resume: ResumeWithSections): string {
   const pi = getPersonalInfo(resume);
   const sections = visibleSections(resume);

@@ -11,10 +11,6 @@ const GRID = '#dbeafe';
 const BODY_TEXT = '#374151';
 const MUTED = '#6b7280';
 
-/**
- * ArchitectTemplate component/function.
- * Handles core logic or rendering for this module.
- */
 export function ArchitectTemplate({ resume }: { resume: Resume }) {
   const personalInfo = resume.sections.find((s) => s.type === 'personal_info');
   const pi = (personalInfo?.content || {}) as PersonalInfoContent;

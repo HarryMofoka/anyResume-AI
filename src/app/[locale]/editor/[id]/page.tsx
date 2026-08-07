@@ -39,10 +39,6 @@ const EDITOR_TOUR_STEPS: TourStepConfig[] = [
   { target: 'theme', placement: 'bottom', i18nKey: 'theme' },
 ];
 
-/**
- * EditorPage component/function.
- * Handles core logic or rendering for this module.
- */
 export default function EditorPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
   const { isLoading: fpLoading } = useFingerprint();

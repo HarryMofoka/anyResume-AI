@@ -91,10 +91,6 @@ function buildMedicalSectionContent(section: Section, lang: string): string {
   return '';
 }
 
-/**
- * buildMedicalHtml component/function.
- * Handles core logic or rendering for this module.
- */
 export function buildMedicalHtml(resume: ResumeWithSections): string {
   const pi = getPersonalInfo(resume);
   const sections = visibleSections(resume);

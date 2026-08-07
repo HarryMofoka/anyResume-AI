@@ -17,10 +17,6 @@ interface RadarChartProps {
   comparisonLabel?: string;
 }
 
-/**
- * RadarChart component/function.
- * Handles core logic or rendering for this module.
- */
 export function RadarChart({ dimensions, comparisonDimensions, comparisonLabel }: RadarChartProps) {
   
   const data = dimensions.map((d) => {

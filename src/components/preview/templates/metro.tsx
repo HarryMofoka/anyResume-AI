@@ -20,10 +20,6 @@ import { QrCodesPreview } from '../qr-codes-preview';
 const PRIMARY = '#1e293b';
 const AMBER = '#f59e0b';
 
-/**
- * MetroTemplate component/function.
- * Handles core logic or rendering for this module.
- */
 export function MetroTemplate({ resume }: { resume: Resume }) {
   const personalInfo = resume.sections.find((s) => s.type === 'personal_info');
   const pi = (personalInfo?.content || {}) as PersonalInfoContent;

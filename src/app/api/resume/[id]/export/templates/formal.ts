@@ -74,10 +74,6 @@ function buildFormalSectionContent(section: Section, lang: string): string {
   return '';
 }
 
-/**
- * buildFormalHtml component/function.
- * Handles core logic or rendering for this module.
- */
 export function buildFormalHtml(resume: ResumeWithSections): string {
   const pi = getPersonalInfo(resume);
   const sections = visibleSections(resume);

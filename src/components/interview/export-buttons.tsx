@@ -10,17 +10,13 @@ interface ExportButtonsProps {
   session: InterviewSession;
 }
 
-/**
- * ExportButtons component/function.
- * Handles core logic or rendering for this module.
- */
 export function ExportButtons({ report, session }: ExportButtonsProps) {
     const [pdfLoading, setPdfLoading] = useState(false);
 
   const downloadFile = (content: string, filename: string, type: string) => {
     const blob = new Blob([content], { type });
     const url = URL.createObjectURL(blob);
-    const a = document.createElemen"a";
+    const a = document.createElement("a");
     a.href = url;
     a.download = filename;
     a.click();
@@ -43,7 +39,7 @@ export function ExportButtons({ report, session }: ExportButtonsProps) {
       if (!res.ok) throw new Error('Failed to export PDF');
       const blob = await res.blob();
       const url = URL.createObjectURL(blob);
-      const a = document.createElemen"a";
+      const a = document.createElement("a");
       a.href = url;
       a.download = `${filePrefix}.pdf`;
       a.click();

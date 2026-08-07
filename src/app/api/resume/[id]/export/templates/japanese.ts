@@ -105,10 +105,6 @@ function buildJapaneseSectionContent(section: Section, lang: string): string {
   return '';
 }
 
-/**
- * buildJapaneseHtml component/function.
- * Handles core logic or rendering for this module.
- */
 export function buildJapaneseHtml(resume: ResumeWithSections): string {
   const pi = getPersonalInfo(resume);
   const sections = visibleSections(resume);

@@ -50,10 +50,6 @@ interface InterviewCardProps {
   onDelete: (id: string) => void;
 }
 
-/**
- * InterviewCard component/function.
- * Handles core logic or rendering for this module.
- */
 export function InterviewCard({ session, onDelete }: InterviewCardProps) {
     const interviewers = session.selectedInterviewers as any[];
   const isCompleted = session.status === 'completed';
@@ -151,7 +147,7 @@ export function InterviewCard({ session, onDelete }: InterviewCardProps) {
         ) : (
           <Link href={`/interview/${session.id}`} className="flex-1">
             <Button size="sm" className="w-full rounded-lg bg-brand text-xs hover:bg-brand-hover">
-              {session.status === 'preparing' ? "Start Interview" : "Continue"
+              {session.status === 'preparing' ? "Start Interview" : "Continue"}
             </Button>
           </Link>
         )}

@@ -29,10 +29,6 @@ function getTileBg(idx: number): string {
   return bgs[idx % bgs.length];
 }
 
-/**
- * MosaicTemplate component/function.
- * Handles core logic or rendering for this module.
- */
 export function MosaicTemplate({ resume }: { resume: Resume }) {
   const personalInfo = resume.sections.find((s) => s.type === 'personal_info');
   const pi = (personalInfo?.content || {}) as PersonalInfoContent;

@@ -75,10 +75,6 @@ function buildStartupSectionContent(section: Section, lang: string): string {
   return '';
 }
 
-/**
- * buildStartupHtml component/function.
- * Handles core logic or rendering for this module.
- */
 export function buildStartupHtml(resume: ResumeWithSections): string {
   const pi = getPersonalInfo(resume);
   const sections = visibleSections(resume);

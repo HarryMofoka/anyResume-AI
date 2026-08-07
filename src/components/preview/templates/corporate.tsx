@@ -8,10 +8,6 @@ import { QrCodesPreview } from '../qr-codes-preview';
 const NAVY = '#0f172a';
 const BLUE = '#2563eb';
 
-/**
- * CorporateTemplate component/function.
- * Handles core logic or rendering for this module.
- */
 export function CorporateTemplate({ resume }: { resume: Resume }) {
   const personalInfo = resume.sections.find((s) => s.type === 'personal_info');
   const pi = (personalInfo?.content || {}) as PersonalInfoContent;

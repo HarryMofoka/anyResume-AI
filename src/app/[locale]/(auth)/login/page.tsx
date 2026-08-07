@@ -3,10 +3,6 @@ import Image from 'next/image';
 import { LoginButton } from '@/components/auth/login-button';
 import { Separator } from '@/components/ui/separator';
 
-/**
- * LoginPage component/function.
- * Handles core logic or rendering for this module.
- */
 export default function LoginPage() {
   
   return (

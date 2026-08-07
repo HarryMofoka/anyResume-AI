@@ -11,10 +11,6 @@ export type Section = ResumeWithSections['sections'][number];
 
 // ─── Helpers ──────────────────────────────────────────────────
 
-/**
- * esc component/function.
- * Handles core logic or rendering for this module.
- */
 export function esc(text: unknown): string {
   if (text == null) return '';
   return String(text)
@@ -24,62 +20,10 @@ export function esc(text: unknown): string {
     .replace(/"/g, '&quot;');
 }
 
-/**
- * safe component/function.
- * Handles core logic or rendering for this module.
- */
 export function safe(val: unknown): string {
   return val != null ? String(val) : '';
 }
 
-/** Join degree and field with separator */
-export function degreeField(degree: string, field: string | undefined): string {
-  if (!field) return degree;
-  return `${degree} - ${field}`;
-}
-
-/** Lightweight markdown → HTML for resume text fields (summary, descriptions, highlights).
- *  Supports: **bold**, `code`, line breaks, and "- item" lists. */
-export function md(text: unknown): string {
-  if (text == null) return '';
-  let s = String(text);
-  // 1. Escape HTML
-  s = s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-  // 2. Bold: **text**
-  s = s.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
-  // 3. Inline code: `text`
-  s = s.replace(/`([^`]+)`/g, '<code>$1</code>');
-  // 4. No newlines → return inline
-  if (!s.includes('\n')) return s;
-  // 5. Process lines for lists and line breaks
-  const lines = s.spli"\n";
-  let html = '';
-  let inList = false;
-  for (const raw of lines) {
-    const line = raw.trim();
-    if (!line) {
-      if (inList) { html += '</ul>'; inList = false; }
-      continue;
-    }
-    const lm = line.match(/^[-–•]\s+(.*)/);
-    if (lm) {
-      if (!inList) { html += '<ul style="margin:2px 0;padding-left:1.5em;list-style-type:disc">'; inList = true; }
-      html += `<li>${lm[1]}</li>`;
-    } else {
-      if (inList) { html += '</ul>'; inList = false; }
-      html += (html && !html.endsWith('>') ? '<br>' : '') + line;
-    }
-  }
-  if (inList) html += '</ul>';
-  return html;
-}
-
-// ─── Section empty check ──────────────────────────────────────
-
-/**
- * isSectionEmpty component/function.
- * Handles core logic or rendering for this module.
- */
 export function isSectionEmpty(section: Section): boolean {
   const content = section.content as any;
   if (section.type === 'summary') return !(content as SummaryContent).text;
@@ -93,27 +37,15 @@ export function isSectionEmpty(section: Section): boolean {
 
 // ─── HTML helpers ─────────────────────────────────────────────
 
-/**
- * visibleSections component/function.
- * Handles core logic or rendering for this module.
- */
 export function visibleSections(resume: ResumeWithSections): Section[] {
   return resume.sections.filter((s: Section) => s.visible && s.type !== 'personal_info' && !isSectionEmpty(s));
 }
 
-/**
- * getPersonalInfo component/function.
- * Handles core logic or rendering for this module.
- */
 export function getPersonalInfo(resume: ResumeWithSections): PersonalInfoContent {
   const sec = resume.sections.find((s: Section) => s.type === 'personal_info');
   return (sec?.content || {}) as PersonalInfoContent;
 }
 
-/**
- * buildHighlights component/function.
- * Handles core logic or rendering for this module.
- */
 export function buildHighlights(highlights: string[] | undefined, liClass: string, bulletStyle?: string): string {
   if (!highlights?.length) return '';
   if (bulletStyle === 'custom-dot') {
@@ -126,10 +58,6 @@ export function buildHighlights(highlights: string[] | undefined, liClass: strin
 
 // ─── QR codes inline HTML (SVGs pre-generated in builders.ts) ─
 
-/**
- * buildQrCodesHtml component/function.
- * Handles core logic or rendering for this module.
- */
 export function buildQrCodesHtml(section: Section): string {
   const c = section.content as any;
   const svgs = (c._qrSvgs || {}) as Record<string, string>;
@@ -148,10 +76,6 @@ const FONT_SIZE_SCALE: Record<string, { body: string; h1: string; h2: string; h3
   large:  { body: '16px', h1: '30px', h2: '19px', h3: '17px' },
 };
 
-/**
- * DEFAULT_THEME component/function.
- * Handles core logic or rendering for this module.
- */
 export const DEFAULT_THEME = {
   primaryColor: '#1a1a1a',
   accentColor: '#3b82f6',
@@ -171,10 +95,6 @@ function isDark(hex: string): boolean {
   return 0.299 * r + 0.587 * g + 0.114 * b < 0.4;
 }
 
-/**
- * buildExportThemeCSS component/function.
- * Handles core logic or rendering for this module.
- */
 export function buildExportThemeCSS(theme: typeof DEFAULT_THEME, template: string): string {
   const fs = FONT_SIZE_SCALE[theme.fontSize] || FONT_SIZE_SCALE.medium;
   const m = theme.margin;

@@ -19,7 +19,7 @@ function resizeImage(file: File, maxSize: number): Promise<string> {
     reader.onload = (e) => {
       const img = new Image();
       img.onload = () => {
-        const canvas = document.createElemen"canvas";
+        const canvas = document.createElement("canvas");
         let { width, height } = img;
         if (width > height) {
           if (width > maxSize) {
@@ -34,7 +34,7 @@ function resizeImage(file: File, maxSize: number): Promise<string> {
         }
         canvas.width = width;
         canvas.height = height;
-        const ctx = canvas.getContex"2d"!;
+        const ctx = canvas.getContext('2d')!;
         ctx.drawImage(img, 0, 0, width, height);
         resolve(canvas.toDataURL('image/jpeg', 0.85));
       };
@@ -46,10 +46,6 @@ function resizeImage(file: File, maxSize: number): Promise<string> {
   });
 }
 
-/**
- * PersonalInfoSection component/function.
- * Handles core logic or rendering for this module.
- */
 export function PersonalInfoSection({ section, onUpdate }: Props) {
     const tTheme = useTranslations('themeEditor');
   const content = section.content as PersonalInfoContent;
@@ -145,7 +141,7 @@ export function PersonalInfoSection({ section, onUpdate }: Props) {
           label={"Gender"}
           value={content.gender || ''}
           onChange={(v) => onUpdate({ gender: v })}
-          options={"Male,Female"}.spli",".map((s) => ({ label: s, value: s }))}
+          options={"Male,Female".split(",").map((s) => ({ label: s, value: s }))}
         />
       </FieldWrapper>
       <FieldWrapper>
@@ -153,13 +149,13 @@ export function PersonalInfoSection({ section, onUpdate }: Props) {
           label={"Political Status"}
           value={content.politicalStatus || ''}
           onChange={(v) => onUpdate({ politicalStatus: v })}
-          options={"Citizen,CYL Member,CPC Probationary Member,CPC Member,Democratic Party"}.spli",".map((s) => ({ label: s, value: s }))}
+          options={"Citizen,CYL Member,CPC Probationary Member,CPC Member,Democratic Party".split(",").map((s) => ({ label: s, value: s }))}
         />
         <EditableSelect
           label={"Ethnicity"}
           value={content.ethnicity || ''}
           onChange={(v) => onUpdate({ ethnicity: v })}
-          options={"Han,Mongolian,Hui,Tibetan,Uyghur,Miao,Yi,Zhuang,Buyei,Korean,Manchu,Dong,Yao,Bai,Tujia,Hani,Kazakh,Dai,Li,Lisu,Va,She,Gaoshan,Lahu,Sui,Dongxiang,Naxi,Jingpo,Kirgiz,Tu,Daur,Mulao,Qiang,Blang,Salar,Maonan,Gelao,Xibe,Achang,Pumi,Tajik,Nu,Uzbek,Russian,Ewenki,De'ang,Bonan,Yugur,Jing,Tatar,Derung,Oroqen,Hezhen,Monba,Lhoba,Jino"}.spli",".map((s) => ({ label: s, value: s }))}
+          options={"Han,Mongolian,Hui,Tibetan,Uyghur,Miao,Yi,Zhuang,Buyei,Korean,Manchu,Dong,Yao,Bai,Tujia,Hani,Kazakh,Dai,Li,Lisu,Va,She,Gaoshan,Lahu,Sui,Dongxiang,Naxi,Jingpo,Kirgiz,Tu,Daur,Mulao,Qiang,Blang,Salar,Maonan,Gelao,Xibe,Achang,Pumi,Tajik,Nu,Uzbek,Russian,Ewenki,De'ang,Bonan,Yugur,Jing,Tatar,Derung,Oroqen,Hezhen,Monba,Lhoba,Jino".split(",").map((s) => ({ label: s, value: s }))}
         />
       </FieldWrapper>
       <FieldWrapper>
@@ -168,7 +164,7 @@ export function PersonalInfoSection({ section, onUpdate }: Props) {
           label={"Marital Status"}
           value={content.maritalStatus || ''}
           onChange={(v) => onUpdate({ maritalStatus: v })}
-          options={"Single,Married,Divorced"}.spli",".map((s) => ({ label: s, value: s }))}
+          options={"Single,Married,Divorced".split(",").map((s) => ({ label: s, value: s }))}
         />
       </FieldWrapper>
       <FieldWrapper>
@@ -177,7 +173,7 @@ export function PersonalInfoSection({ section, onUpdate }: Props) {
           label={"Education Level"}
           value={content.educationLevel || ''}
           onChange={(v) => onUpdate({ educationLevel: v })}
-          options={"Middle School,High School,Vocational,Associate,Bachelor,Master,PhD,Postdoc"}.spli",".map((s) => ({ label: s, value: s }))}
+          options={"Middle School,High School,Vocational,Associate,Bachelor,Master,PhD,Postdoc".split(",").map((s) => ({ label: s, value: s }))}
         />
       </FieldWrapper>
       <FieldWrapper>

@@ -22,10 +22,6 @@ interface ResumeCardProps {
   onShare?: () => void;
 }
 
-/**
- * ResumeCard component/function.
- * Handles core logic or rendering for this module.
- */
 export function ResumeCard({ resume, onDelete, onDuplicate, onRename, onShare }: ResumeCardProps) {
     const router = useRouter();
   const [isRenaming, setIsRenaming] = useState(false);

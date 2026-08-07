@@ -9,10 +9,6 @@ interface ProgressBarProps {
   onSwitchRound?: (index: number) => void;
 }
 
-/**
- * ProgressBar component/function.
- * Handles core logic or rendering for this module.
- */
 export function ProgressBar({ onSwitchRound }: ProgressBarProps) {
   const { rounds, currentRoundIndex } = useInterviewStore();
 

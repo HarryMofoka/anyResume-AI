@@ -11,10 +11,6 @@ interface EditableListProps {
   placeholder?: string;
 }
 
-/**
- * EditableList component/function.
- * Handles core logic or rendering for this module.
- */
 export function EditableList({ label, items, onChange, placeholder }: EditableListProps) {
   const addItem = () => onChange([...(items || []), '']);
 

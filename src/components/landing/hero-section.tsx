@@ -4,10 +4,6 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { TemplateThumbnail } from '@/components/dashboard/template-thumbnail';
 
-/**
- * HeroSection component/function.
- * Handles core logic or rendering for this module.
- */
 export function HeroSection() {
   
   return (

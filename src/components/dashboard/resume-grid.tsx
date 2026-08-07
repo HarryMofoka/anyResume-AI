@@ -11,10 +11,6 @@ interface ResumeGridProps {
   onShare?: (id: string) => void;
 }
 
-/**
- * ResumeGrid component/function.
- * Handles core logic or rendering for this module.
- */
 export function ResumeGrid({ resumes, onDelete, onDuplicate, onRename, onShare }: ResumeGridProps) {
   return (
     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">

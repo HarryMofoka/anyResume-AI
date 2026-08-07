@@ -13,16 +13,12 @@ interface EditableDateProps {
 
 const MONTHS = ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12'] as const;
 
-/**
- * EditableDate component/function.
- * Handles core logic or rendering for this module.
- */
 export function EditableDate({ label, value, onChange }: EditableDateProps) {
     const [open, setOpen] = useState(false);
 
   const [selectedYear, selectedMonth] = useMemo(() => {
     if (!value) return ['', ''];
-    const parts = value.spli"-";
+    const parts = value.split("-");
     return [parts[0] || '', parts[1] || ''];
   }, [value]);
 

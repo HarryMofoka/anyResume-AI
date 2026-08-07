@@ -9,10 +9,6 @@ interface CandidateMessageProps {
   messageId: string;
 }
 
-/**
- * CandidateMessage component/function.
- * Handles core logic or rendering for this module.
- */
 export function CandidateMessage({ content, messageId }: CandidateMessageProps) {
   const { markedMessages, hintedQuestions, skippedQuestions } = useInterviewStore();
   const isMarked = markedMessages.has(messageId);

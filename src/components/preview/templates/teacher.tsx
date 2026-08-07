@@ -11,10 +11,6 @@ const WARM_BG = '#fff7ed';
 const BODY_TEXT = '#374151';
 const MUTED = '#78716c';
 
-/**
- * TeacherTemplate component/function.
- * Handles core logic or rendering for this module.
- */
 export function TeacherTemplate({ resume }: { resume: Resume }) {
   const personalInfo = resume.sections.find((s) => s.type === 'personal_info');
   const pi = (personalInfo?.content || {}) as PersonalInfoContent;

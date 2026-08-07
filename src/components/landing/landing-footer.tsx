@@ -2,10 +2,6 @@ import Image from 'next/image';
 import Link from "next/link";
 import { Github } from 'lucide-react';
 
-/**
- * LandingFooter component/function.
- * Handles core logic or rendering for this module.
- */
 export function LandingFooter() {
     const year = new Date().getFullYear();
 

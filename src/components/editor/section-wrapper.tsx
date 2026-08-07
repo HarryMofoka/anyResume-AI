@@ -39,10 +39,6 @@ const sectionComponents: Record<string, React.ComponentType<{ section: ResumeSec
   custom: CustomSection,
 };
 
-/**
- * SectionWrapper component/function.
- * Handles core logic or rendering for this module.
- */
 export function SectionWrapper({ section, onUpdate, onRemove }: SectionWrapperProps) {
     const { selectedSectionId, selectSection, showAiChat, toggleAiChat } = useEditorStore();
   const { toggleSectionVisibility, updateSectionTitle } = useResumeStore();

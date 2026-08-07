@@ -1,14 +1,14 @@
 import { users, resumes, resumeSections } from './schema';
 
 /**
- * Seed a demo-fingerprint user with a sample resume.
+ * Seed a demo fingerprint user with a sample English resume.
  * Called automatically when the database is empty.
  */
 export async function seedDemoUser(db: any) {
   const userId = crypto.randomUUID();
   await db.insert(users).values({
     id: userId,
-    name: '陈思远',
+    name: 'John Doe',
     authType: 'fingerprint',
     fingerprint: 'demo-fingerprint',
   });
@@ -17,11 +17,12 @@ export async function seedDemoUser(db: any) {
   await db.insert(resumes).values({
     id: resumeId,
     userId,
-    title: '示例简历 - 陈思远',
+    title: 'Sample Resume - John Doe',
     template: 'modern',
-    language: 'zh',
+    language: 'en',
   });
 
+  const sections = [
     {
       type: 'personal_info',
       title: 'Personal Info',
@@ -147,15 +148,15 @@ export async function seedDemoUser(db: any) {
         items: [
           {
             id: crypto.randomUUID(),
-            name: 'JadeAI Resume Assistant',
-            url: 'https://github.com/example/jadeai',
+            name: 'anyResume-AI Smart Builder',
+            url: 'https://github.com/HarryMofoka/anyResume-AI',
             startDate: '2024-10',
             endDate: '2025-02',
             description: 'An AI-powered smart resume generation and optimization tool supporting multiple templates, real-time preview, and AI conversational editing.',
             technologies: ['Next.js', 'React 19', 'Tailwind CSS', 'Vercel AI SDK'],
             highlights: [
               'Implemented streaming conversation and automatic resume content generation using the AI SDK.',
-              'Designed 3 professional resume templates with real-time preview and PDF export capabilities.',
+              'Designed 50+ professional resume templates with real-time preview and PDF export capabilities.',
             ],
           },
         ],

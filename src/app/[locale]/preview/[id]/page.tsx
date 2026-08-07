@@ -10,10 +10,6 @@ import { usePdfExport } from '@/hooks/use-pdf-export';
 import { normalizeSections } from '@/lib/resume/normalize-content';
 import type { Resume } from '@/types/resume';
 
-/**
- * PreviewPage component/function.
- * Handles core logic or rendering for this module.
- */
 export default function PreviewPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
   const router = useRouter();
@@ -49,7 +45,7 @@ export default function PreviewPage({ params }: { params: Promise<{ id: string }
           className="cursor-pointer gap-1 bg-brand hover:bg-brand-hover"
         >
           <Download className="h-4 w-4" />
-          {isExporting ? "Generating PDF..." : "Export"
+          {isExporting ? "Generating PDF..." : "Export"}
         </Button>
       </div>
       <div className="p-8 pb-20 sm:pb-8">
@@ -74,7 +70,7 @@ export default function PreviewPage({ params }: { params: Promise<{ id: string }
           disabled={isExporting}
         >
           <Download className="mr-1.5 h-4 w-4" />
-          {isExporting ? "Generating PDF..." : "Export"
+          {isExporting ? "Generating PDF..." : "Export"}
         </Button>
       </div>
     </div>

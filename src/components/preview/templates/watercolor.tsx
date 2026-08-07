@@ -23,10 +23,6 @@ const WASH = '#f5f3ff';
 const TEXT = '#6b7280';
 const TEXT_DARK = '#374151';
 
-/**
- * WatercolorTemplate component/function.
- * Handles core logic or rendering for this module.
- */
 export function WatercolorTemplate({ resume }: { resume: Resume }) {
   const personalInfo = resume.sections.find((s) => s.type === 'personal_info');
   const pi = (personalInfo?.content || {}) as PersonalInfoContent;

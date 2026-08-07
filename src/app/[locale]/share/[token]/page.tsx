@@ -8,10 +8,6 @@ import { Loader2, Lock, FileX2 } from 'lucide-react';
 import Link from "next/link";
 import type { Resume } from '@/types/resume';
 
-/**
- * SharePage component/function.
- * Handles core logic or rendering for this module.
- */
 export default function SharePage({ params }: { params: Promise<{ token: string }> }) {
   const { token } = use(params);
   

@@ -28,10 +28,6 @@ type Tab = 'template' | 'upload';
 
 const ACCEPTED_EXTENSIONS = '.pdf,.png,.jpg,.jpeg,.webp';
 
-/**
- * CreateResumeDialog component/function.
- * Handles core logic or rendering for this module.
- */
 export function CreateResumeDialog({ open, onClose, onCreate }: CreateResumeDialogProps) {
     const router = useRouter();
   const [tab, setTab] = useState<Tab>('template');
@@ -353,7 +349,7 @@ export function CreateResumeDialog({ open, onClose, onCreate }: CreateResumeDial
               disabled={isCreating}
               className="cursor-pointer bg-brand hover:bg-brand-hover"
             >
-              {isCreating ? "Loading..." : "Create"
+              {isCreating ? "Loading..." : "Create"}
             </Button>
           ) : (
             <Button

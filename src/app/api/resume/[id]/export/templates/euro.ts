@@ -89,10 +89,6 @@ function buildEuroSectionContent(s: Section, lang: string): string {
   return '';
 }
 
-/**
- * buildEuroHtml component/function.
- * Handles core logic or rendering for this module.
- */
 export function buildEuroHtml(resume: ResumeWithSections): string {
   const pi = getPersonalInfo(resume);
   const sections = visibleSections(resume);

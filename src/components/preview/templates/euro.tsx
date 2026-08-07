@@ -7,10 +7,6 @@ import { QrCodesPreview } from '../qr-codes-preview';
 
 const BLUE = '#1e40af';
 
-/**
- * EuroTemplate component/function.
- * Handles core logic or rendering for this module.
- */
 export function EuroTemplate({ resume }: { resume: Resume }) {
   const personalInfo = resume.sections.find((s) => s.type === 'personal_info');
   const pi = (personalInfo?.content || {}) as PersonalInfoContent;

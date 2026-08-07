@@ -10,10 +10,6 @@ interface EditableTextProps {
   type?: string;
 }
 
-/**
- * EditableText component/function.
- * Handles core logic or rendering for this module.
- */
 export function EditableText({ label, value, onChange, placeholder, type = 'text' }: EditableTextProps) {
   return (
     <div className="space-y-1">

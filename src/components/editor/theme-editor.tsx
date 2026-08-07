@@ -258,10 +258,6 @@ interface ThemeEditorProps {
   onClose?: () => void;
 }
 
-/**
- * ThemeEditor component/function.
- * Handles core logic or rendering for this module.
- */
 export function ThemeEditor({ onClose }: ThemeEditorProps) {
     const tRoot = useTranslations();
   const { currentResume } = useResumeStore();

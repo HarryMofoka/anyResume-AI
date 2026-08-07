@@ -11,10 +11,6 @@ import type {
 } from '@/types/resume';
 import { esc, md, degreeField, getPersonalInfo, visibleSections, buildHighlights, buildQrCodesHtml, type ResumeWithSections, type Section } from '../utils';
 
-/**
- * buildTwoColumnLeftContent component/function.
- * Handles core logic or rendering for this module.
- */
 export function buildTwoColumnLeftContent(section: Section): string {
   const c = section.content as any;
   if (section.type === 'skills') {
@@ -103,10 +99,6 @@ function buildTwoColumnRightContent(section: Section, lang: string): string {
   return '';
 }
 
-/**
- * buildTwoColumnHtml component/function.
- * Handles core logic or rendering for this module.
- */
 export function buildTwoColumnHtml(resume: ResumeWithSections): string {
   const pi = getPersonalInfo(resume);
   const lang = resume.language || 'en';

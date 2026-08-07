@@ -29,10 +29,6 @@ interface CoverLetterResult {
 
 type Tone = 'formal' | 'friendly' | 'confident';
 
-/**
- * CoverLetterDialog component/function.
- * Handles core logic or rendering for this module.
- */
 export function CoverLetterDialog({ open, onOpenChange, resumeId }: CoverLetterDialogProps) {
   
   const [jobDescription, setJobDescription] = useState('');
@@ -89,7 +85,7 @@ export function CoverLetterDialog({ open, onOpenChange, resumeId }: CoverLetterD
     if (!result) return;
     const blob = new Blob([result.content], { type: 'text/plain;charset=utf-8' });
     const url = URL.createObjectURL(blob);
-    const a = document.createElemen"a";
+    const a = document.createElement("a");
     a.href = url;
     a.download = `${result.title || 'cover-letter'}.txt`;
     document.body.appendChild(a);

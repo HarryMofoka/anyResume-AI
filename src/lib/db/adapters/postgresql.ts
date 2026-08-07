@@ -44,7 +44,7 @@ export class PostgreSQLAdapter implements DatabaseAdapter {
       const result = await this.db.execute(sql`SELECT count(*)::int as count FROM users`);
       const count = Number((result as any)[0]?.count ?? 0);
       if (count === 0) {
-        const { seedDemoUser } = await impor"../seed-demo";
+        const { seedDemoUser } = await import("../seed-demo");
         await seedDemoUser(this.db);
         console.log('[DB] PostgreSQL auto-seed complete');
       }

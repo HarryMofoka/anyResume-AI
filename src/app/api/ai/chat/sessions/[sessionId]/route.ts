@@ -13,8 +13,8 @@ export async function GET(
 
     const { sessionId } = await params;
 
-    const cursor = request.nextUrl.searchParams.ge"cursor" || undefined;
-    const limitParam = request.nextUrl.searchParams.ge"limit";
+    const cursor = request.nextUrl.searchParams.get("cursor") || undefined;
+    const limitParam = request.nextUrl.searchParams.get("limit");
     const limit = limitParam ? Math.min(parseInt(limitParam, 10) || 20, 50) : 20;
 
     const session = await chatRepository.findSession(sessionId);

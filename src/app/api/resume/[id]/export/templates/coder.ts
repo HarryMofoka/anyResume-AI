@@ -135,10 +135,6 @@ function buildCoderMainContent(section: Section, lang: string): string {
   return '';
 }
 
-/**
- * buildCoderHtml component/function.
- * Handles core logic or rendering for this module.
- */
 export function buildCoderHtml(resume: ResumeWithSections): string {
   const pi = getPersonalInfo(resume);
   const sections = visibleSections(resume);

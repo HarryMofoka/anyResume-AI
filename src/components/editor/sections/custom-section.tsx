@@ -14,10 +14,6 @@ interface Props {
   onUpdate: (content: Partial<CustomContent>) => void;
 }
 
-/**
- * CustomSection component/function.
- * Handles core logic or rendering for this module.
- */
 export function CustomSection({ section, onUpdate }: Props) {
     const content = section.content as CustomContent;
   const items = Array.isArray(content.items) ? content.items : [];

@@ -10,26 +10,22 @@ import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { useUIStore } from '@/stores/ui-store';
 import { cn } from '@/lib/utils';
 
-const NAV_ITEMS: { href: string; i18nKey: string; match: string; tourId?: string }[] = [
-  { href: '/dashboard', i18nKey: 'dashboard.nav', match: '/dashboard' },
-  { href: '/templates', i18nKey: 'templates.nav', match: '/templates', tourId: 'dash-templates' },
-  { href: '/interview', i18nKey: 'interview.nav', match: '/interview' },
+const NAV_ITEMS: { href: string; label: string; match: string; tourId?: string }[] = [
+  { href: '/dashboard', label: 'Dashboard', match: '/dashboard' },
+  { href: '/templates', label: 'Templates', match: '/templates', tourId: 'dash-templates' },
+  { href: '/interview', label: 'AI Mock Interview', match: '/interview' },
 ];
 
-/**
- * Header component/function.
- * Handles core logic or rendering for this module.
- */
 export function Header() {
   const { openModal } = useUIStore();
-    const pathname = usePathname();
+  const pathname = usePathname();
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/60 dark:bg-background/95 dark:supports-[backdrop-filter]:bg-background/60">
       <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-4">
         <div className="flex items-center gap-6">
-          <Link href="/dashboard" className="flex items-center gap-1">
-            <Image src="/logo.svg" alt="JadeAI" width={120} height={36} priority />
+          <Link href="/dashboard" className="flex items-center gap-2 font-bold text-lg text-zinc-900 dark:text-zinc-100">
+            <span className="bg-gradient-to-r from-emerald-600 to-teal-500 bg-clip-text text-transparent">anyResume-AI</span>
           </Link>
           <nav className="hidden md:flex items-center gap-1">
             {NAV_ITEMS.map((item) => {
@@ -46,7 +42,7 @@ export function Header() {
                       : 'text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100'
                   )}
                 >
-                  {t(item.i18nKey)}
+                  {item.label}
                   {isActive && (
                     <span className="absolute bottom-[-9px] left-1/2 h-[2px] w-4/5 -translate-x-1/2 rounded-full bg-brand" />
                   )}
@@ -91,7 +87,7 @@ export function Header() {
                             : 'text-zinc-500 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100'
                         )}
                       >
-                        {t(item.i18nKey)}
+                        {item.label}
                       </Link>
                     );
                   })}

@@ -15,10 +15,6 @@ interface ReportOverviewProps {
   session: InterviewSession;
 }
 
-/**
- * ReportOverview component/function.
- * Handles core logic or rendering for this module.
- */
 export function ReportOverview({ report, session }: ReportOverviewProps) {
     const grade = getGrade(report.overallScore);
   const interviewers = session.selectedInterviewers as any[];

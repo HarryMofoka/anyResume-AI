@@ -17,10 +17,6 @@ interface EditableSelectProps {
   placeholder?: string;
 }
 
-/**
- * EditableSelect component/function.
- * Handles core logic or rendering for this module.
- */
 export function EditableSelect({ label, value, onChange, options, placeholder }: EditableSelectProps) {
   return (
     <div className="space-y-1">

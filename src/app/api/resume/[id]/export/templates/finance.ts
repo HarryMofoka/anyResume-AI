@@ -90,10 +90,6 @@ function buildFinanceSectionContent(section: Section, lang: string): string {
   return '';
 }
 
-/**
- * buildFinanceHtml component/function.
- * Handles core logic or rendering for this module.
- */
 export function buildFinanceHtml(resume: ResumeWithSections): string {
   const pi = getPersonalInfo(resume);
   const sections = visibleSections(resume);

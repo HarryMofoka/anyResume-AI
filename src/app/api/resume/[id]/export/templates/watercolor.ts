@@ -99,10 +99,6 @@ function buildWatercolorSectionContent(section: Section, lang: string): string {
   return '';
 }
 
-/**
- * buildWatercolorHtml component/function.
- * Handles core logic or rendering for this module.
- */
 export function buildWatercolorHtml(resume: ResumeWithSections): string {
   const pi = getPersonalInfo(resume);
   const sections = visibleSections(resume);

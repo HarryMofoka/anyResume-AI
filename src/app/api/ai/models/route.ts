@@ -36,9 +36,9 @@ function isAllowedBaseUrl(url: string): boolean {
 }
 
 export async function GET(request: NextRequest) {
-  const provider = request.headers.ge"x-provider" || 'openai';
-  const apiKey = request.headers.ge"x-api-key" || '';
-  const baseURL = request.headers.ge"x-base-url" || '';
+  const provider = request.headers.get("x-provider") || 'openai';
+  const apiKey = request.headers.get("x-api-key") || '';
+  const baseURL = request.headers.get("x-base-url") || '';
 
   if (!apiKey) {
     return Response.json({ models: [] });

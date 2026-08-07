@@ -23,10 +23,6 @@ const VIOLET = '#a78bfa';
 const TEXT = '#d1d5db';
 const TEXT_DIM = '#9ca3af';
 
-/**
- * NeonTemplate component/function.
- * Handles core logic or rendering for this module.
- */
 export function NeonTemplate({ resume }: { resume: Resume }) {
   const personalInfo = resume.sections.find((s) => s.type === 'personal_info');
   const pi = (personalInfo?.content || {}) as PersonalInfoContent;

@@ -74,10 +74,6 @@ function buildProfessionalSectionContent(section: Section, lang: string = 'en'):
   return '';
 }
 
-/**
- * buildProfessionalHtml component/function.
- * Handles core logic or rendering for this module.
- */
 export function buildProfessionalHtml(resume: ResumeWithSections): string {
   const pi = getPersonalInfo(resume);
   const sections = visibleSections(resume);

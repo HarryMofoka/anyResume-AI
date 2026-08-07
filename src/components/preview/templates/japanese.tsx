@@ -21,10 +21,6 @@ const PRIMARY = '#1c1917';
 const ACCENT = '#44403c';
 const SUBTLE = '#f5f5f4';
 
-/**
- * JapaneseTemplate component/function.
- * Handles core logic or rendering for this module.
- */
 export function JapaneseTemplate({ resume }: { resume: Resume }) {
   const personalInfo = resume.sections.find((s) => s.type === 'personal_info');
   const pi = (personalInfo?.content || {}) as PersonalInfoContent;

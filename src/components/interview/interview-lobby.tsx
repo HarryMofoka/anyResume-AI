@@ -18,10 +18,6 @@ import { InterviewCard } from './interview-card';
 import Link from "next/link";
 import type { InterviewSession } from '@/types/interview';
 
-/**
- * InterviewLobby component/function.
- * Handles core logic or rendering for this module.
- */
 export function InterviewLobby() {
     const tc = useTranslations('common');
   const [sessions, setSessions] = useState<InterviewSession[]>([]);

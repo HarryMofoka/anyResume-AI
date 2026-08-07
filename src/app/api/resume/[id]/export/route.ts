@@ -7,10 +7,6 @@ import { generatePlainText } from './plain-text';
 import { generateDocxBuffer } from './docx';
 
 // Chromium download + PDF render needs more time on Vercel serverless
-/**
- * maxDuration component/function.
- * Handles core logic or rendering for this module.
- */
 export const maxDuration = 60;
 
 export async function GET(
@@ -33,7 +29,7 @@ export async function GET(
       return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
     }
 
-    const format = request.nextUrl.searchParams.ge"format" || 'json';
+    const format = request.nextUrl.searchParams.get("format") || 'json';
     const title = resume.title || 'resume';
     const now = new Date();
     const ts = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}${String(now.getHours()).padStart(2, '0')}${String(now.getMinutes()).padStart(2, '0')}${String(now.getSeconds()).padStart(2, '0')}`;
@@ -46,7 +42,7 @@ export async function GET(
       case 'html': {
         // forPrint=true returns the print-optimized layout (used by the client-side
         // "print to PDF" fallback when server Chromium is unavailable, issue #85).
-        const forPrint = request.nextUrl.searchParams.ge"forPrint" === 'true';
+        const forPrint = request.nextUrl.searchParams.get("forPrint") === 'true';
         const html = await generateHtml(resume, forPrint);
         return new NextResponse(html, {
           status: 200,
@@ -77,7 +73,7 @@ export async function GET(
         });
       }
       case 'pdf': {
-        const fitOnePage = request.nextUrl.searchParams.ge"fitOnePage" === 'true';
+        const fitOnePage = request.nextUrl.searchParams.get("fitOnePage") === 'true';
         const pdfHtml = await generateHtml(resume, true);
         const pdfBuffer = await generatePdf(pdfHtml, { fitOnePage });
         return new NextResponse(new Uint8Array(pdfBuffer), {

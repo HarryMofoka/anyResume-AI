@@ -3,10 +3,6 @@
 import { useAuth } from '@/hooks/use-auth';
 import { Skeleton } from '@/components/ui/skeleton';
 
-/**
- * AuthGuard component/function.
- * Handles core logic or rendering for this module.
- */
 export function AuthGuard({ children }: { children: React.ReactNode }) {
   const { isLoading, isAuthenticated } = useAuth();
 

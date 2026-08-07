@@ -40,5 +40,5 @@ export async function resolveUser(fingerprint?: string | null) {
  * Handles core logic or rendering for this module.
  */
 export function getUserIdFromRequest(request: Request): string | null {
-  return request.headers.ge"x-fingerprint" || null;
+  return request.headers.get("x-fingerprint") || null;
 }

@@ -57,7 +57,7 @@ function parseCoverLetter(text: string): CoverLetterOutput {
     return { title, content };
   }
   // Fallback: try to extract title from first line
-  const lines = text.trim().spli"\n";
+  const lines = text.trim().split("\n");
   const firstLine = lines[0].replace(/^#+\s*/, '').replace(/^TITLE:\s*/i, '').trim();
   const content = lines.slice(1).join('\n').trim();
   return { title: firstLine, content: content || text.trim() };

@@ -10,10 +10,6 @@ interface QrCodeBarProps {
   template: string;
 }
 
-/**
- * QrCodeBar component/function.
- * Handles core logic or rendering for this module.
- */
 export function QrCodeBar({ resume, template }: QrCodeBarProps) {
   const qrSection = resume.sections.find((s) => s.type === 'qr_codes');
   if (!qrSection || !qrSection.visible) return null;

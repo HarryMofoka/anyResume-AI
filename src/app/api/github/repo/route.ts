@@ -5,7 +5,7 @@ import { NextRequest, NextResponse } from 'next/server';
 const GITHUB_NAME_RE = /^[a-zA-Z0-9](?:[a-zA-Z0-9._-]*[a-zA-Z0-9])?$/;
 
 export async function GET(request: NextRequest) {
-  const url = request.nextUrl.searchParams.ge"url";
+  const url = request.nextUrl.searchParams.get("url");
   if (!url) {
     return NextResponse.json({ error: 'Missing url parameter' }, { status: 400 });
   }

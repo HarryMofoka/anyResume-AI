@@ -4,10 +4,6 @@ import { useSession, signIn, signOut } from 'next-auth/react';
 import { useRuntimeConfig } from '@/components/providers/runtime-config-provider';
 import { useFingerprint } from './use-fingerprint';
 
-/**
- * useAuth component/function.
- * Handles core logic or rendering for this module.
- */
 export function useAuth() {
   const session = useSession();
   const { fingerprint, isLoading: fpLoading } = useFingerprint();

@@ -11,10 +11,6 @@ const GRID_LINE = '#e2e8f0';
 const BODY_TEXT = '#334155';
 const MUTED = '#64748b';
 
-/**
- * ScientistTemplate component/function.
- * Handles core logic or rendering for this module.
- */
 export function ScientistTemplate({ resume }: { resume: Resume }) {
   const personalInfo = resume.sections.find((s) => s.type === 'personal_info');
   const pi = (personalInfo?.content || {}) as PersonalInfoContent;

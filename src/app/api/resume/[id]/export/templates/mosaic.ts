@@ -90,10 +90,6 @@ function buildMosaicSectionContent(section: Section, color: string, lang: string
   return '';
 }
 
-/**
- * buildMosaicHtml component/function.
- * Handles core logic or rendering for this module.
- */
 export function buildMosaicHtml(resume: ResumeWithSections): string {
   const pi = getPersonalInfo(resume);
   const sections = visibleSections(resume);

@@ -99,10 +99,6 @@ function buildEngineerSectionContent(section: Section, lang: string = 'en'): str
   return buildClassicSectionContent(section);
 }
 
-/**
- * buildEngineerHtml component/function.
- * Handles core logic or rendering for this module.
- */
 export function buildEngineerHtml(resume: ResumeWithSections): string {
   const pi = getPersonalInfo(resume);
   const sections = visibleSections(resume);

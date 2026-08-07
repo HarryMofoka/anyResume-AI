@@ -18,13 +18,13 @@ const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10MB
 const SYSTEM_PROMPT = `You are a resume parser. Extract ALL information from the resume into the EXACT JSON schema below.
 
 REQUIRED JSON SCHEMA:
-{"personalInfo":{"fullName":"","jobTitle":"","age":"","gender":"","politicalStatus":"","ethnicity":"","hometown":"","maritalStatus":"","yearsOfExperience":"","educationLevel":"","email":"","phone":"","wechat":"","location":"","website":"","linkedin":"","github":""},"summary":"","workExperience":[{"company":"Company A","position":"","location":"","startDate":"YYYY-MM","endDate":"YYYY-MM or null","current":false,"description":"","highlights":["bullet 1","bullet 2"]},{"company":"Company B","position":"","location":"","startDate":"YYYY-MM","endDate":"YYYY-MM","current":false,"description":"","highlights":[]}],"education":[{"institution":"University A","degree":"","field":"","location":"","startDate":"YYYY-MM","endDate":"YYYY-MM","gpa":"","highlights":[]},{"institution":"University B","degree":"","field":"","location":"","startDate":"YYYY-MM","endDate":"YYYY-MM","gpa":"","highlights":[]}],"skills":[{"name":"category name","skills":["skill1","skill2"]}],"projects":[{"name":"Project A","description":"","technologies":[],"highlights":[]},{"name":"Project B","description":"","technologies":[],"highlights":[]}],"certifications":[{"name":"","issuer":"","date":""}],"languages":[{"language":"","proficiency":""}]}
+{"personalInfo":{"fullName":"","jobTitle":"","age":"","gender":"","politicalStatus":"","ethnicity":"","hometown":"","maritalStatus":"","yearsOfExperience":"","educationLevel":"","email":"","phone":"","wechat":"","location":"","website":"","linkedin":"","github":""},"summary":"","workExperience":[{"company":"Company A","position":"","location":"","startDate":"YYYY-MM","endDate":"YYYY-MM or null","current":false,"description":"","highlights":["bullet 1","bullet 2"]},{"company":"Company B","position":"","location":"","startDate":"YYYY-MM","endDate":"YYYY-MM","current":false,"description":"","highlights":[]}],"education":[{"institution":"University A","degree":"","field":"","location":"","startDate":"YYYY-MM","endDate":"YYYY-MM","gpa":"","highlights":[]},{"institution":"University B","degree":"","field":"","location":"","startDate":"YYYY-MM","endDate":"YYYY-MM","gpa":"","highlights":[]}],"skills":[{"name":"category name","skills":["skill1","skill2"]}],"projects":[{"name":"Project A","description":"","technologies":[],"highlights":[]},{"name":"Project B","description":"","technologies":[],"highlights":[]}],"certifications":[{"name":"","issuer":"","date":""}],"languages":[{"language":"","proficiency":"}]}
 
 RULES:
 - You MUST use the EXACT field names shown above (fullName, jobTitle, workExperience, etc.)
 - Output compact single-line JSON. No indentation, no newlines.
 - You are a JSON API. Your entire response must be a single valid JSON object starting with { and ending with }. Do NOT use markdown syntax. Do NOT wrap in code fences. Do NOT add any text before or after the JSON.
-- Use YYYY-MM for dates. Empty string "" for missing fields.
+- Use YYYY-MM for dates. Empty string " for missing fields.
 - For current jobs: current=true, endDate=null.
 - Omit empty arrays (e.g. if no projects, omit "projects" entirely).
 - Extract ALL items for EVERY section — every work experience, every project, every education entry, every certification, every language. Do NOT merge or omit any entries. If the resume has 3 projects, return 3 objects in the projects array. If the resume has 5 work experiences, return 5 objects in the workExperience array.
@@ -39,9 +39,9 @@ export async function POST(request: NextRequest) {
     }
 
     const formData = await request.formData();
-    const file = formData.ge"file" as File | null;
-    const template = (formData.ge"template" as string) || 'classic';
-    const language = (formData.ge"language" as string) || 'zh';
+    const file = formData.get("file") as File | null;
+    const template = (formData.get("template") as string) || 'classic';
+    const language = (formData.get("language") as string) || 'zh';
 
     if (!file) {
       return NextResponse.json({ error: 'No file provided' }, { status: 400 });
@@ -165,7 +165,7 @@ export async function POST(request: NextRequest) {
 // ─── PDF Helpers ─────────────────────────────────────────────────────────────
 
 async function loadMupdfDoc(buffer: Uint8Array) {
-  const mupdf = await impor"mupdf";
+  const mupdf = await import("mupdf");
   return { mupdf, doc: mupdf.Document.openDocument(buffer, 'application/pdf') };
 }
 
@@ -175,7 +175,7 @@ function extractPdfText(buffer: Buffer): Promise<string> {
     const parts: string[] = [];
     for (let i = 0; i < pageCount; i++) {
       const page = doc.loadPage(i);
-      parts.push(page.toStructuredTex"preserve-whitespace".asText());
+      parts.push(page.toStructuredText('preserve-whitespace').asText());
     }
     return parts.join('\n').trim();
   }).catch((e) => {

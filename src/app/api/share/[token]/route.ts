@@ -2,14 +2,21 @@ import { NextRequest, NextResponse } from 'next/server';
 import { resumeRepository } from '@/lib/db/repositories/resume.repository';
 import { shareRepository } from '@/lib/db/repositories/share.repository';
 import { verifyPassword } from '@/lib/utils/share';
+import { rateLimit } from '@/lib/rate-limit';
 
 export async function GET(
   request: NextRequest,
   { params }: { params: Promise<{ token: string }> }
 ) {
   try {
+    const ip = request.headers.get('x-forwarded-for') || 'anon';
+    const limiter = rateLimit(`share:${ip}`, 30, 60000);
+    if (!limiter.success) {
+      return NextResponse.json({ error: 'Too many requests. Please try again in a minute.' }, { status: 429 });
+    }
+
     const { token } = await params;
-    const password = request.nextUrl.searchParams.ge"password";
+    const password = request.nextUrl.searchParams.get("password");
 
     // 1. Try new resume_shares table first
     const share = await shareRepository.findByToken(token);

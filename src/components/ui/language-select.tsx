@@ -8,10 +8,6 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 
-/**
- * LANGUAGE_OPTIONS component/function.
- * Handles core logic or rendering for this module.
- */
 export const LANGUAGE_OPTIONS = [
   { value: 'zh', label: '中文', flag: '🇨🇳' },
   { value: 'en', label: 'English', flag: '🇺🇸' },
@@ -31,10 +27,6 @@ interface LanguageSelectProps {
   disabled?: boolean;
 }
 
-/**
- * LanguageSelect component/function.
- * Handles core logic or rendering for this module.
- */
 export function LanguageSelect({ value, onValueChange, disabled }: LanguageSelectProps) {
   return (
     <Select value={value} onValueChange={onValueChange} disabled={disabled}>

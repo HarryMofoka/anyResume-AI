@@ -2,10 +2,6 @@
 
 import { useEffect } from 'react';
 
-/**
- * GlobalError component/function.
- * Handles core logic or rendering for this module.
- */
 export default function GlobalError({
   error,
   reset,

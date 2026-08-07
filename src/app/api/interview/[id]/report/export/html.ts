@@ -14,10 +14,6 @@ function starHtml(score: number): string {
   ).join('');
 }
 
-/**
- * generateInterviewReportHtml component/function.
- * Handles core logic or rendering for this module.
- */
 export function generateInterviewReportHtml(report: any, session: any): string {
   const grade = getGradeLabel(report.overallScore);
   const rounds = (report.roundEvaluations || []) as RoundEvaluation[];

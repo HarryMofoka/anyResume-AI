@@ -28,30 +28,6 @@ interface AIChatBubbleProps {
   resumeId: string;
 }
 
-/** Compute the best left/top for the chat window given the bubble position. */
-function calcWindowPos(bubbleRight: number, bubbleBottom: number, winW: number, winH: number): { left: number; top: number } {
-  const vw = window.innerWidth;
-  const vh = window.innerHeight;
-
-  const bubbleLeft = vw - bubbleRight - BUBBLE_SIZE;
-  const bubbleTop = vh - bubbleBottom - BUBBLE_SIZE;
-
-  let left = bubbleLeft + BUBBLE_SIZE - winW;
-  let top = bubbleTop - GAP - winH;
-
-  if (top < MARGIN) top = bubbleTop + BUBBLE_SIZE + GAP;
-  if (top + winH > vh - MARGIN) top = vh - MARGIN - winH;
-  if (top < MARGIN) top = MARGIN;
-  if (left < MARGIN) left = MARGIN;
-  if (left + winW > vw - MARGIN) left = vw - MARGIN - winW;
-
-  return { left, top };
-}
-
-/**
- * AIChatBubble component/function.
- * Handles core logic or rendering for this module.
- */
 export function AIChatBubble({ resumeId }: AIChatBubbleProps) {
     const { showAiChat, toggleAiChat } = useEditorStore();
   const hasApiKey = useSettingsStore((s) => !!s.aiApiKey);
@@ -199,7 +175,7 @@ export function AIChatBubble({ resumeId }: AIChatBubbleProps) {
         {/* Tooltip */}
         {showTooltip && !showAiChat && (
           <div className="absolute -top-10 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-zinc-800 px-3 py-1.5 text-xs text-white shadow-lg">
-            {hasApiKey ? "Chat with AI Assistant" : "API Key not configured. Go to Settings."
+            {hasApiKey ? "Chat with AI Assistant" : "API Key not configured. Go to Settings."}
             <div className="absolute -bottom-1 left-1/2 h-2 w-2 -translate-x-1/2 rotate-45 bg-zinc-800" />
           </div>
         )}

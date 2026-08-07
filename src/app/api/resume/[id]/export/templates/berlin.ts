@@ -95,10 +95,6 @@ function buildBerlinSectionContent(section: Section, lang: string): string {
   return '';
 }
 
-/**
- * buildBerlinHtml component/function.
- * Handles core logic or rendering for this module.
- */
 export function buildBerlinHtml(resume: ResumeWithSections): string {
   const pi = getPersonalInfo(resume);
   const sections = visibleSections(resume);

@@ -14,10 +14,6 @@ interface ImprovementPlanProps {
   items: ImprovementItem[];
 }
 
-/**
- * ImprovementPlan component/function.
- * Handles core logic or rendering for this module.
- */
 export function ImprovementPlan({ items }: ImprovementPlanProps) {
   
   return (

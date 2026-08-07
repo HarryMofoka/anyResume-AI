@@ -10,10 +10,6 @@ interface EditableRichTextProps {
   rows?: number;
 }
 
-/**
- * EditableRichText component/function.
- * Handles core logic or rendering for this module.
- */
 export function EditableRichText({ label, value, onChange, placeholder, rows = 3 }: EditableRichTextProps) {
   return (
     <div className="space-y-1">

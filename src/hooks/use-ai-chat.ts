@@ -15,10 +15,6 @@ interface UseAIChatOptions {
   selectedModel?: string;
 }
 
-/**
- * useAIChat component/function.
- * Handles core logic or rendering for this module.
- */
 export function useAIChat({ resumeId, sessionId, initialMessages, selectedModel }: UseAIChatOptions) {
   const [input, setInput] = useState('');
   const [localMessages, setLocalMessages] = useState<UIMessage[]>([]);
@@ -126,7 +122,7 @@ export function useAIChat({ resumeId, sessionId, initialMessages, selectedModel 
       };
       // Keep these messages separate from useChat state so they never get sent to the server
       setLocalMessages((prev) => [...prev, userMsg, errorMsg]);
-      setInpu"";
+      setInput('');
       return;
     }
 
@@ -136,7 +132,7 @@ export function useAIChat({ resumeId, sessionId, initialMessages, selectedModel 
     }
 
     sendMessage({ text: input });
-    setInpu"";
+    setInput('');
   }, [input, sendMessage, localMessages]);
 
   // Merge real chat messages with local-only display messages

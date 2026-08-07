@@ -74,10 +74,6 @@ function getLabelColor(label: string) {
   return LABEL_COLORS[Math.abs(hash) % LABEL_COLORS.length];
 }
 
-/**
- * ShareDialog component/function.
- * Handles core logic or rendering for this module.
- */
 export function ShareDialog({ open, onOpenChange, resumeId }: ShareDialogProps) {
   
   const [loading, setLoading] = useState(true);
@@ -185,7 +181,7 @@ export function ShareDialog({ open, onOpenChange, resumeId }: ShareDialogProps) 
     try {
       await navigator.clipboard.writeText(share.shareUrl);
     } catch {
-      const input = document.createElemen"input";
+      const input = document.createElement("input");
       input.value = share.shareUrl;
       document.body.appendChild(input);
       input.select();
@@ -342,7 +338,7 @@ export function ShareDialog({ open, onOpenChange, resumeId }: ShareDialogProps) 
                             className="cursor-pointer flex items-center gap-1.5 group/label"
                           >
                             <span className={`inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium ${getLabelColor(share.label)}`}>
-                              {share.label || "Unlabeled"
+                              {share.label || "Unlabeled"}
                             </span>
                             <Pencil className="h-3 w-3 text-zinc-300 dark:text-zinc-600 opacity-0 group-hover/label:opacity-100 transition-opacity duration-150" />
                           </button>

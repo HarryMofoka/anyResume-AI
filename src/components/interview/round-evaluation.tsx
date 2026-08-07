@@ -11,10 +11,6 @@ interface RoundEvaluationProps {
   evaluation: RoundEvalType;
 }
 
-/**
- * RoundEvaluation component/function.
- * Handles core logic or rendering for this module.
- */
 export function RoundEvaluation({ evaluation }: RoundEvaluationProps) {
     const [expanded, setExpanded] = useState(false);
   const colorClass = INTERVIEWER_COLORS[evaluation.interviewerType] || DEFAULT_INTERVIEWER_COLOR;

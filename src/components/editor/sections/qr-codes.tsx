@@ -25,10 +25,6 @@ interface Props {
   onUpdate: (content: Partial<QrCodesContent>) => void;
 }
 
-/**
- * QrCodesSection component/function.
- * Handles core logic or rendering for this module.
- */
 export function QrCodesSection({ section, onUpdate }: Props) {
     const content = section.content as QrCodesContent;
   const items = Array.isArray(content.items) ? content.items : [];

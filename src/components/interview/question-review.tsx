@@ -10,10 +10,6 @@ interface QuestionReviewProps {
   index: number;
 }
 
-/**
- * QuestionReview component/function.
- * Handles core logic or rendering for this module.
- */
 export function QuestionReview({ evaluation, index }: QuestionReviewProps) {
   
   return (

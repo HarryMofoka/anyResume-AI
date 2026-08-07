@@ -23,7 +23,7 @@ const LAUNCH_ARGS = [
 async function getBrowser() {
   // Vercel serverless: use @sparticuz/chromium-min (downloads binary at runtime)
   if (process.env.VERCEL) {
-    const chromium = await impor"@sparticuz/chromium-min";
+    const chromium = await import("@sparticuz/chromium-min");
     return puppeteer.launch({
       args: chromium.default.args,
       executablePath: await chromium.default.executablePath(
@@ -251,7 +251,7 @@ async function fitContentToOnePage(page: Page): Promise<void> {
     await page.evaluate((cssText) => {
       let styleEl = document.getElementById('__fit-one-page');
       if (!styleEl) {
-        styleEl = document.createElemen"style";
+        styleEl = document.createElement("style");
         styleEl.id = '__fit-one-page';
         document.head.appendChild(styleEl);
       }
@@ -342,7 +342,7 @@ async function preventNearlyBlankPage(page: Page): Promise<void> {
     await page.evaluate((cssText) => {
       let styleEl = document.getElementById('__prevent-blank');
       if (!styleEl) {
-        styleEl = document.createElemen"style";
+        styleEl = document.createElement("style");
         styleEl.id = '__prevent-blank';
         document.head.appendChild(styleEl);
       }
@@ -357,7 +357,7 @@ async function preventNearlyBlankPage(page: Page): Promise<void> {
       // is only needed for multi-page pagination and can cause rendering
       // artifacts at the page boundary in single-page PDFs.
       await page.evaluate(() => {
-        const style = document.createElemen"style";
+        const style = document.createElement("style");
         style.id = '__no-clone';
         style.textContent = `
           .resume-export > div,

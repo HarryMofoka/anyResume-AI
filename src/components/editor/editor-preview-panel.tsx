@@ -12,10 +12,6 @@ import type { Resume } from '@/types/resume';
 // A4 width in px (at 96 dpi)
 const A4_WIDTH = 794;
 
-/**
- * EditorPreviewPanel component/function.
- * Handles core logic or rendering for this module.
- */
 export function EditorPreviewPanel() {
     const { currentResume, sections } = useResumeStore();
   const [zoom, setZoom] = useState(80);

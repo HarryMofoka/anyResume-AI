@@ -10,10 +10,6 @@ const GREEN = '#98c379';
 const BLUE = '#61afef';
 const ORANGE = '#e5c07b';
 
-/**
- * DeveloperTemplate component/function.
- * Handles core logic or rendering for this module.
- */
 export function DeveloperTemplate({ resume }: { resume: Resume }) {
   const personalInfo = resume.sections.find((s) => s.type === 'personal_info');
   const pi = (personalInfo?.content || {}) as PersonalInfoContent;

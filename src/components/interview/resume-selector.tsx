@@ -15,10 +15,6 @@ interface ResumeSelectorProps {
   onChange: (value: string | undefined) => void;
 }
 
-/**
- * ResumeSelector component/function.
- * Handles core logic or rendering for this module.
- */
 export function ResumeSelector({ value, onChange }: ResumeSelectorProps) {
     const [resumes, setResumes] = useState<Resume[]>([]);
 

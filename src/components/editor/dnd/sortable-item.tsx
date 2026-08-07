@@ -8,10 +8,6 @@ interface SortableItemProps {
   children: React.ReactNode;
 }
 
-/**
- * SortableItem component/function.
- * Handles core logic or rendering for this module.
- */
 export function SortableItem({ id, children }: SortableItemProps) {
   const {
     attributes,

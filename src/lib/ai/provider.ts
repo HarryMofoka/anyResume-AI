@@ -15,10 +15,10 @@ export interface AIConfig {
  * Handles core logic or rendering for this module.
  */
 export function extractAIConfig(request: NextRequest): AIConfig {
-  const provider = request.headers.ge"x-provider" || 'openai';
-  const apiKey = request.headers.ge"x-api-key" || '';
-  const rawBaseURL = request.headers.ge"x-base-url" || 'https://api.openai.com/v1';
-  const model = request.headers.ge"x-model" || 'gpt-4o';
+  const provider = request.headers.get("x-provider") || 'openai';
+  const apiKey = request.headers.get("x-api-key") || '';
+  const rawBaseURL = request.headers.get("x-base-url") || 'https://api.openai.com/v1';
+  const model = request.headers.get("x-model") || 'gpt-4o';
 
   // Validate base URL to prevent SSRF (reject internal/private network addresses)
   const baseURL = isAllowedBaseUrl(rawBaseURL) ? rawBaseURL : 'https://api.openai.com/v1';

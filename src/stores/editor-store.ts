@@ -30,10 +30,6 @@ interface EditorStore {
   reset: () => void;
 }
 
-/**
- * useEditorStore component/function.
- * Handles core logic or rendering for this module.
- */
 export const useEditorStore = create<EditorStore>((set, get) => ({
   selectedSectionId: null,
   selectedItemId: null,

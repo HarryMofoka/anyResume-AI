@@ -13,10 +13,6 @@ function getHeaders() {
   };
 }
 
-/**
- * useEditor component/function.
- * Handles core logic or rendering for this module.
- */
 export function useEditor(resumeId: string) {
   const { setResume, sections, currentResume, updateSection, addSection, removeSection, reorderSections, reset: resetResume } = useResumeStore();
   const { pushSnapshot, reset: resetEditor } = useEditorStore();

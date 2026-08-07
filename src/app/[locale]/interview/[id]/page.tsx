@@ -6,21 +6,6 @@ import { useInterviewStore } from '@/stores/interview-store';
 import { Skeleton } from '@/components/ui/skeleton';
 import type { UIMessage } from 'ai';
 
-/** Convert DB interview messages to UIMessage format for useChat */
-function dbMessagesToUIMessages(dbMessages: any[]): UIMessage[] {
-  return dbMessages
-    .filter((m: any) => m.role !== 'system') // system messages are for AI context only
-    .map((m: any) => ({
-      id: m.id,
-      role: m.role === 'interviewer' ? 'assistant' as const : 'user' as const,
-      parts: [{ type: 'text' as const, text: m.content }],
-    }));
-}
-
-/**
- * InterviewRoomPage component/function.
- * Handles core logic or rendering for this module.
- */
 export default function InterviewRoomPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
   const [loading, setLoading] = useState(true);

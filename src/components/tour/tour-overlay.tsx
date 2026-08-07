@@ -11,8 +11,8 @@ type Placement = 'top' | 'bottom' | 'left' | 'right';
 export interface TourStepConfig {
   target: string;
   placement: Placement;
-  /** i18n key for this step under the tour namespace, e.g. "sidebar" → tour.steps.sidebar.title */
-  i18nKey: string;
+  title: string;
+  content: string;
 }
 
 interface TourOverlayProps {
@@ -20,79 +20,6 @@ interface TourOverlayProps {
   steps: TourStepConfig[];
 }
 
-const PADDING = 8;
-const TOOLTIP_GAP = 12;
-
-interface Rect {
-  top: number;
-  left: number;
-  width: number;
-  height: number;
-}
-
-function getTargetRect(target: string): Rect | null {
-  const el = document.querySelector(`[data-tour="${target}"]`);
-  if (!el) return null;
-  const r = el.getBoundingClientRect();
-  return { top: r.top, left: r.left, width: r.width, height: r.height };
-}
-
-function buildClipPath(rect: Rect): string {
-  const { top, left, width, height } = rect;
-  const t = top - PADDING;
-  const l = left - PADDING;
-  const r = left + width + PADDING;
-  const b = top + height + PADDING;
-
-  return `polygon(
-    0% 0%, 100% 0%, 100% 100%, 0% 100%, 0% 0%,
-    ${l}px ${t}px, ${l}px ${b}px, ${r}px ${b}px, ${r}px ${t}px, ${l}px ${t}px
-  )`;
-}
-
-function calcTooltipStyle(
-  rect: Rect,
-  placement: Placement,
-  tooltipW: number,
-  tooltipH: number
-): React.CSSProperties {
-  const vw = window.innerWidth;
-  const vh = window.innerHeight;
-  let top = 0;
-  let left = 0;
-
-  switch (placement) {
-    case 'right':
-      top = rect.top + rect.height / 2 - tooltipH / 2;
-      left = rect.left + rect.width + PADDING + TOOLTIP_GAP;
-      break;
-    case 'left':
-      top = rect.top + rect.height / 2 - tooltipH / 2;
-      left = rect.left - PADDING - TOOLTIP_GAP - tooltipW;
-      break;
-    case 'bottom':
-      top = rect.top + rect.height + PADDING + TOOLTIP_GAP;
-      left = rect.left + rect.width / 2 - tooltipW / 2;
-      break;
-    case 'top':
-      top = rect.top - PADDING - TOOLTIP_GAP - tooltipH;
-      left = rect.left + rect.width / 2 - tooltipW / 2;
-      break;
-  }
-
-  // Viewport clamping
-  if (left < 12) left = 12;
-  if (left + tooltipW > vw - 12) left = vw - 12 - tooltipW;
-  if (top < 12) top = 12;
-  if (top + tooltipH > vh - 12) top = vh - 12 - tooltipH;
-
-  return { position: 'fixed', top, left };
-}
-
-/**
- * TourOverlay component/function.
- * Handles core logic or rendering for this module.
- */
 export function TourOverlay({ tourId, steps }: TourOverlayProps) {
     const { isActive, activeTourId, currentStep, totalSteps, nextStep, prevStep, dismiss } = useTourStore();
   const [rect, setRect] = useState<Rect | null>(null);
@@ -220,7 +147,7 @@ export function TourOverlay({ tourId, steps }: TourOverlayProps) {
                 onClick={nextStep}
                 className="h-7 cursor-pointer gap-1 bg-brand px-3 text-xs text-white hover:bg-brand-hover"
               >
-                {isLast ? "Finish" : "Next"
+                {isLast ? "Finish" : "Next"}
                 {!isLast && <ChevronRight className="h-3 w-3" />}
               </Button>
             </div>

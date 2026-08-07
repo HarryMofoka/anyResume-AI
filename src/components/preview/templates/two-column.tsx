@@ -20,10 +20,6 @@ import { QrCodesPreview } from '../qr-codes-preview';
 // Left sidebar section types
 const LEFT_TYPES = new Set(['skills', 'languages', 'certifications', 'custom']);
 
-/**
- * TwoColumnTemplate component/function.
- * Handles core logic or rendering for this module.
- */
 export function TwoColumnTemplate({ resume }: { resume: Resume }) {
   const personalInfo = resume.sections.find((s) => s.type === 'personal_info');
   const pi = (personalInfo?.content || {}) as PersonalInfoContent;

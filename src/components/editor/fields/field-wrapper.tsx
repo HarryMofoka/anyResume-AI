@@ -5,10 +5,6 @@ interface FieldWrapperProps {
   columns?: number;
 }
 
-/**
- * FieldWrapper component/function.
- * Handles core logic or rendering for this module.
- */
 export function FieldWrapper({ children, columns = 2 }: FieldWrapperProps) {
   return (
     <div

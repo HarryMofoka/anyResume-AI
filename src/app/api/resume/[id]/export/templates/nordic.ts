@@ -91,10 +91,6 @@ function buildNordicSectionContent(section: Section, lang: string): string {
   return '';
 }
 
-/**
- * buildNordicHtml component/function.
- * Handles core logic or rendering for this module.
- */
 export function buildNordicHtml(resume: ResumeWithSections): string {
   const pi = getPersonalInfo(resume);
   const sections = visibleSections(resume);

@@ -74,10 +74,6 @@ function buildDesignerSectionContent(section: Section, lang: string = 'en'): str
   return '';
 }
 
-/**
- * buildDesignerHtml component/function.
- * Handles core logic or rendering for this module.
- */
 export function buildDesignerHtml(resume: ResumeWithSections): string {
   const pi = getPersonalInfo(resume);
   const sections = visibleSections(resume);

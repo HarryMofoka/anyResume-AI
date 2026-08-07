@@ -16,10 +16,6 @@ interface UIStore {
   setSettingsTab: (tab: string) => void;
 }
 
-/**
- * useUIStore component/function.
- * Handles core logic or rendering for this module.
- */
 export const useUIStore = create<UIStore>((set) => ({
   sidebarOpen: true,
   activeModal: null,

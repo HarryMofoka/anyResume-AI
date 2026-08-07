@@ -23,10 +23,6 @@ const ACCENT = '#3b82f6';
 // Section types that go in the sidebar
 const SIDEBAR_TYPES = new Set(['skills', 'languages', 'certifications', 'custom']);
 
-/**
- * SidebarTemplate component/function.
- * Handles core logic or rendering for this module.
- */
 export function SidebarTemplate({ resume }: { resume: Resume }) {
   const personalInfo = resume.sections.find((s) => s.type === 'personal_info');
   const pi = (personalInfo?.content || {}) as PersonalInfoContent;
