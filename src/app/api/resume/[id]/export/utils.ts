@@ -24,6 +24,75 @@ export function safe(val: unknown): string {
   return val != null ? String(val) : '';
 }
 
+/**
+ * Escapes HTML and converts minimal inline markdown (**bold**, *italic*, `code`)
+ * into safe HTML for resume export templates.
+ */
+export function md(text: unknown): string {
+  const escaped = esc(text);
+  return escaped
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*(.+?)\*/g, '<em>$1</em>')
+    .replace(/`([^`]+)`/g, '<code>$1</code>');
+}
+
+/**
+ * Joins degree and field of study cleanly without dangling separators.
+ */
+export function degreeField(degree?: unknown, field?: unknown): string {
+  return [safe(degree).trim(), safe(field).trim()].filter(Boolean).join(' · ');
+}
+
+/**
+ * Validates avatar/image URLs so Puppeteer PDF rendering cannot be directed at
+ * internal/private hosts or file:// URLs.
+ */
+export function sanitizeAvatarUrl(url: unknown): string {
+  const raw = safe(url).trim();
+  if (!raw) return '';
+  if (/^data:image\/(png|jpeg|jpg|webp|gif);base64,[A-Za-z0-9+/=]+$/i.test(raw)) {
+    return raw;
+  }
+  try {
+    const parsed = new URL(raw);
+    if (parsed.protocol !== 'https:') return '';
+    const host = parsed.hostname.toLowerCase();
+    if (
+      host === 'localhost' ||
+      host === '127.0.0.1' ||
+      host === '::1' ||
+      host.startsWith('10.') ||
+      host.startsWith('192.168.') ||
+      /^172\.(1[6-9]|2\d|3[0-1])\./.test(host) ||
+      host === '169.254.169.254'
+    ) {
+      return '';
+    }
+    return parsed.toString();
+  } catch {
+    return '';
+  }
+}
+
+const HEX_COLOR_RE = /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/;
+const SAFE_FONT_RE = /^[A-Za-z0-9\s,'"-]{1,80}$/;
+
+function safeHex(color: unknown, fallback: string): string {
+  const val = safe(color).trim();
+  return HEX_COLOR_RE.test(val) ? val : fallback;
+}
+
+function safeFont(font: unknown, fallback: string): string {
+  const val = safe(font).trim();
+  if (!SAFE_FONT_RE.test(val) || /[;{}<>\\]/.test(val)) return fallback;
+  return val;
+}
+
+function clampNum(val: unknown, min: number, max: number, fallback: number): number {
+  const n = Number(val);
+  return Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : fallback;
+}
+
 export function isSectionEmpty(section: Section): boolean {
   const content = section.content as any;
   if (section.type === 'summary') return !(content as SummaryContent).text;
@@ -96,22 +165,32 @@ function isDark(hex: string): boolean {
 }
 
 export function buildExportThemeCSS(theme: typeof DEFAULT_THEME, template: string): string {
+  const primaryColor = safeHex(theme.primaryColor, DEFAULT_THEME.primaryColor);
+  const accentColor = safeHex(theme.accentColor, DEFAULT_THEME.accentColor);
+  const fontFamily = safeFont(theme.fontFamily, DEFAULT_THEME.fontFamily);
+  const lineSpacing = clampNum(theme.lineSpacing, 1.0, 2.5, DEFAULT_THEME.lineSpacing);
+  const sectionSpacing = clampNum(theme.sectionSpacing, 4, 64, DEFAULT_THEME.sectionSpacing);
   const fs = FONT_SIZE_SCALE[theme.fontSize] || FONT_SIZE_SCALE.medium;
-  const m = theme.margin;
+  const m = {
+    top: clampNum(theme.margin?.top, 0, 80, DEFAULT_THEME.margin.top),
+    right: clampNum(theme.margin?.right, 0, 80, DEFAULT_THEME.margin.right),
+    bottom: clampNum(theme.margin?.bottom, 0, 80, DEFAULT_THEME.margin.bottom),
+    left: clampNum(theme.margin?.left, 0, 80, DEFAULT_THEME.margin.left),
+  };
   const sel = '.resume-export';
   const needsPadding = !BACKGROUND_TEMPLATES.has(template);
-  const primaryIsDark = isDark(theme.primaryColor);
+  const primaryIsDark = isDark(primaryColor);
   return `
     ${sel} > div {
-      font-family: ${theme.fontFamily}, 'Noto Sans SC', sans-serif !important;
-      line-height: ${theme.lineSpacing} !important;
+      font-family: ${fontFamily}, 'Noto Sans SC', sans-serif !important;
+      line-height: ${lineSpacing} !important;
       ${needsPadding ? `padding-top: ${m.top}px !important; padding-right: ${m.right}px !important; padding-bottom: ${m.bottom}px !important; padding-left: ${m.left}px !important;` : ''}
       --base-body-size: ${fs.body};
       --base-h1-size: ${fs.h1};
       --base-h2-size: ${fs.h2};
       --base-h3-size: ${fs.h3};
-      --base-line-spacing: ${theme.lineSpacing};
-      --base-section-spacing: ${theme.sectionSpacing}px;
+      --base-line-spacing: ${lineSpacing};
+      --base-section-spacing: ${sectionSpacing}px;
       --base-margin-top: ${m.top}px;
       --base-margin-right: ${m.right}px;
       --base-margin-bottom: ${m.bottom}px;
@@ -120,21 +199,21 @@ export function buildExportThemeCSS(theme: typeof DEFAULT_THEME, template: strin
     }
     ${sel} p, ${sel} li, ${sel} span, ${sel} td, ${sel} a, ${sel} div {
       font-size: ${fs.body} !important;
-      line-height: ${theme.lineSpacing} !important;
+      line-height: ${lineSpacing} !important;
     }
-    ${sel} h1:not([style*="color"]) { color: ${theme.primaryColor} !important; font-size: ${fs.h1} !important; line-height: ${theme.lineSpacing} !important; }
-    ${sel} h1[style*="color"] { font-size: ${fs.h1} !important; line-height: ${theme.lineSpacing} !important; }
-    ${sel} h2:not([style*="color"]) { color: ${theme.primaryColor} !important; font-size: ${fs.h2} !important; line-height: ${theme.lineSpacing} !important; border-color: ${theme.accentColor} !important; }
-    ${sel} h2[style*="color"] { font-size: ${fs.h2} !important; line-height: ${theme.lineSpacing} !important; border-color: ${theme.accentColor} !important; }
-    ${sel} h3:not([style*="color"]) { color: ${theme.primaryColor} !important; font-size: ${fs.h3} !important; line-height: ${theme.lineSpacing} !important; }
-    ${sel} h3[style*="color"] { font-size: ${fs.h3} !important; line-height: ${theme.lineSpacing} !important; }
-    ${sel} [class*="border-b-2"], ${sel} [class*="border-b-"] { border-color: ${theme.accentColor} !important; }
+    ${sel} h1:not([style*="color"]) { color: ${primaryColor} !important; font-size: ${fs.h1} !important; line-height: ${lineSpacing} !important; }
+    ${sel} h1[style*="color"] { font-size: ${fs.h1} !important; line-height: ${lineSpacing} !important; }
+    ${sel} h2:not([style*="color"]) { color: ${primaryColor} !important; font-size: ${fs.h2} !important; line-height: ${lineSpacing} !important; border-color: ${accentColor} !important; }
+    ${sel} h2[style*="color"] { font-size: ${fs.h2} !important; line-height: ${lineSpacing} !important; border-color: ${accentColor} !important; }
+    ${sel} h3:not([style*="color"]) { color: ${primaryColor} !important; font-size: ${fs.h3} !important; line-height: ${lineSpacing} !important; }
+    ${sel} h3[style*="color"] { font-size: ${fs.h3} !important; line-height: ${lineSpacing} !important; }
+    ${sel} [class*="border-b-2"], ${sel} [class*="border-b-"] { border-color: ${accentColor} !important; }
     ${sel} [class*="bg-blue-"], ${sel} [class*="bg-indigo-"],
     ${sel} [class*="bg-slate-800"], ${sel} [class*="bg-zinc-800"],
     ${sel} [class*="bg-teal-"], ${sel} [class*="bg-emerald-"] {
-      background-color: ${theme.accentColor} !important;
+      background-color: ${accentColor} !important;
     }
-    ${sel} [data-section] { ${needsPadding ? `margin-bottom: ${theme.sectionSpacing}px` : `padding-bottom: ${theme.sectionSpacing}px`} !important; }
+    ${sel} [data-section] { ${needsPadding ? `margin-bottom: ${sectionSpacing}px` : `padding-bottom: ${sectionSpacing}px`} !important; }
     ${primaryIsDark ? `
     ${sel} [style*="background"][style*="#"] h1:not([style*="color"]),
     ${sel} [style*="background"][style*="#"] h2:not([style*="color"]),
