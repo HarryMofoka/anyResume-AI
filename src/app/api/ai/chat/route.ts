@@ -23,8 +23,16 @@ export async function POST(request: NextRequest) {
     let resumeContext = '';
     if (resumeId) {
       const resume = await resumeRepository.findById(resumeId);
-      if (resume) {
-        resumeContext = JSON.stringify(resume.sections);
+      if (!resume || resume.userId !== user.id) {
+        return new Response('Not found', { status: 404 });
+      }
+      resumeContext = JSON.stringify(resume.sections);
+    }
+
+    if (sessionId) {
+      const existingSession = await chatRepository.findSession(sessionId);
+      if (existingSession && resumeId && existingSession.resumeId !== resumeId) {
+        return new Response('Forbidden', { status: 403 });
       }
     }
 
