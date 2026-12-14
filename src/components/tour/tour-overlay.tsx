@@ -8,11 +8,57 @@ import { useTourStore } from '@/stores/tour-store';
 
 type Placement = 'top' | 'bottom' | 'left' | 'right';
 
+interface Rect {
+  top: number;
+  left: number;
+  width: number;
+  height: number;
+}
+
+const PADDING = 6;
+
+function getTargetRect(target: string): Rect | null {
+  const el = document.querySelector(`[data-tour="${target}"]`);
+  if (!el) return null;
+  const r = el.getBoundingClientRect();
+  return { top: r.top, left: r.left, width: r.width, height: r.height };
+}
+
+function buildClipPath(r: Rect): string {
+  const t = Math.max(0, r.top - PADDING);
+  const l = Math.max(0, r.left - PADDING);
+  const b = r.top + r.height + PADDING;
+  const rt = r.left + r.width + PADDING;
+  return `polygon(0% 0%, 0% 100%, ${l}px 100%, ${l}px ${t}px, ${rt}px ${t}px, ${rt}px ${b}px, ${l}px ${b}px, ${l}px 100%, 100% 100%, 100% 0%)`;
+}
+
+function calcTooltipStyle(r: Rect, placement: Placement, w: number, h: number): React.CSSProperties {
+  const gap = 12;
+  let top = r.top + r.height + gap;
+  let left = r.left;
+  if (placement === 'top') top = r.top - h - gap;
+  if (placement === 'left') {
+    top = r.top;
+    left = r.left - w - gap;
+  }
+  if (placement === 'right') {
+    top = r.top;
+    left = r.left + r.width + gap;
+  }
+  const maxL = typeof window !== 'undefined' ? window.innerWidth - w - 12 : left;
+  const maxT = typeof window !== 'undefined' ? window.innerHeight - h - 12 : top;
+  return {
+    top: Math.max(12, Math.min(top, maxT)),
+    left: Math.max(12, Math.min(left, maxL)),
+  };
+}
+
 export interface TourStepConfig {
   target: string;
   placement: Placement;
-  title: string;
-  content: string;
+  i18nKey?: string;
+  title?: string;
+  content?: string;
 }
 
 interface TourOverlayProps {

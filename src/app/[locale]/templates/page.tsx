@@ -1,4 +1,6 @@
 'use client';
+import { useRouter } from 'next/navigation';
+import { t } from '@/i18n/use-translations';
 
 import { useEffect, useState } from 'react';
 import { ArrowLeft, Eye, Loader2 } from 'lucide-react';

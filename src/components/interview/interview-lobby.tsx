@@ -1,4 +1,5 @@
 'use client';
+import { useTranslations } from '@/i18n/use-translations';
 
 import { useEffect, useState } from 'react';
 import { Plus } from 'lucide-react';

@@ -1,4 +1,5 @@
 'use client';
+import { t } from '@/i18n/use-translations';
 
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { useRouter, usePathname } from "next/navigation";

@@ -1,4 +1,6 @@
 'use client';
+import { t } from '@/i18n/use-translations';
+import { useTranslations } from '@/i18n/use-translations';
 
 import { useState, useEffect, useCallback } from 'react';
 import { toast } from 'sonner';

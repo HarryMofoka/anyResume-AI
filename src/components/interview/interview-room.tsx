@@ -15,7 +15,13 @@ import { MessageInput } from './message-input';
 import { useInterviewControls } from './control-bar';
 import { RoundTransition } from './round-transition';
 import { ThinkingIndicator } from './thinking-indicator';
+import { dbMessagesToUIMessages } from '@/lib/ai/utils';
 import type { InterviewerConfig } from '@/types/interview';
+
+interface InterviewRoomProps {
+  sessionId: string;
+  initialMessages: UIMessage[];
+}
 
 export function InterviewRoom({ sessionId, initialMessages }: InterviewRoomProps) {
     const router = useRouter();

@@ -1,4 +1,5 @@
 'use client';
+import { useTranslations } from '@/i18n/use-translations';
 
 import { useRef } from 'react';
 import { Camera, X, Circle, RectangleVertical } from 'lucide-react';

@@ -140,6 +140,20 @@ const DEFAULT_THEME: ThemeConfig = {
   avatarStyle: 'oneInch',
 };
 
+function buildThemeCSS(scopeId: string, theme: ThemeConfig, _template: string): string {
+  const safeHex = (c: string | undefined, fb: string) =>
+    c && /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(c) ? c : fb;
+  const primary = safeHex(theme.primaryColor, '#1a1a1a');
+  const accent = safeHex(theme.accentColor, '#3b82f6');
+  const lineSpacing = Number.isFinite(theme.lineSpacing) ? Math.min(2.5, Math.max(1, theme.lineSpacing)) : 1.5;
+  const sel = `[data-theme-scope="${scopeId}"]`;
+  return `
+    ${sel} > div { line-height: ${lineSpacing}; }
+    ${sel} h1:not([style*="color"]), ${sel} h2:not([style*="color"]), ${sel} h3:not([style*="color"]) { color: ${primary}; }
+    ${sel} [class*="border-b-"] { border-color: ${accent}; }
+  `;
+}
+
 export function ResumePreview({ resume }: ResumePreviewProps) {
   const Template = templateMap[resume.template] || ClassicTemplate;
   const scopeId = useId();

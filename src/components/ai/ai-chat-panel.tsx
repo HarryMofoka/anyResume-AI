@@ -1,4 +1,5 @@
 'use client';
+import { t } from '@/i18n/use-translations';
 
 import type { UIMessage } from 'ai';
 import { X, Sparkles, Plus, Trash2, Clock, MessageSquare } from 'lucide-react';

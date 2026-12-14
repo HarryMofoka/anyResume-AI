@@ -1,4 +1,5 @@
 'use client';
+import { t } from '@/i18n/use-translations';
 
 import { Trash2, Check } from 'lucide-react';
 import { Button } from '@/components/ui/button';

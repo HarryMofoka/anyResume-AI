@@ -24,6 +24,14 @@ function getWinSize(): { w: number; h: number } {
   return { w: WIN_W_DESKTOP, h: WIN_H_DESKTOP };
 }
 
+function calcWindowPos(bubbleRight: number, bubbleBottom: number, w: number, h: number) {
+  const vw = typeof window !== 'undefined' ? window.innerWidth : 1280;
+  const vh = typeof window !== 'undefined' ? window.innerHeight : 800;
+  const left = Math.max(MARGIN, Math.min(vw - w - MARGIN, vw - bubbleRight - w));
+  const top = Math.max(MARGIN, Math.min(vh - h - MARGIN, vh - bubbleBottom - BUBBLE_SIZE - GAP - h));
+  return { left, top };
+}
+
 interface AIChatBubbleProps {
   resumeId: string;
 }

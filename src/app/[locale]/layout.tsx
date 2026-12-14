@@ -17,16 +17,13 @@ export default async function LocaleLayout({
   const { locale } = await params;
   const authEnabled = process.env.AUTH_ENABLED === 'true';
 
-  if (!routing.locales.includes(locale as any)) {
+  if (!routing.locales.includes(locale as (typeof routing.locales)[number])) {
     notFound();
   }
-
-  const messages = (await import("../../../messages/${locale}.json")).default;
 
   return (
     <SessionProvider>
       <RuntimeConfigProvider authEnabled={authEnabled}>
-      <NextIntlClientProvider locale={locale} messages={messages}>
         <ThemeProvider
           attribute="class"
           defaultTheme="light"
@@ -40,8 +37,7 @@ export default async function LocaleLayout({
             </TooltipProvider>
           </BrandProvider>
         </ThemeProvider>
-      </NextIntlClientProvider>
-    </RuntimeConfigProvider>
+      </RuntimeConfigProvider>
     </SessionProvider>
   );
 }

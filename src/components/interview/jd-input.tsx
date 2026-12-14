@@ -1,4 +1,5 @@
 'use client';
+import { t } from '@/i18n/use-translations';
 
 import { Textarea } from '@/components/ui/textarea';
 
