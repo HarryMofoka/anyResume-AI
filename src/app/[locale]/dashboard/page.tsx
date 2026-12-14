@@ -1,4 +1,5 @@
 'use client';
+import { t } from '@/i18n/use-translations';
 
 import { useEffect, useState, useMemo } from 'react';
 import { Plus, Search, LayoutGrid, List, Sparkles, Upload, Camera } from 'lucide-react';

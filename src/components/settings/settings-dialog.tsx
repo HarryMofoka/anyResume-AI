@@ -1,4 +1,5 @@
 'use client';
+import { useTranslations } from '@/i18n/use-translations';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTheme } from 'next-themes';
@@ -129,8 +130,10 @@ export function SettingsDialog() {
     m.toLowerCase().includes(modelSearch.toLowerCase())
   );
 
+  const locale = pathname.startsWith('/zh') ? 'zh' : 'en';
   const handleLocaleChange = (newLocale: string) => {
-    router.replace(pathname, { locale: newLocale });
+    const rest = pathname.replace(/^\/(en|zh)(?=\/|$)/, '') || '';
+    router.replace(`/${newLocale}${rest}`);
   };
 
   const handleThemeChange = (theme: string) => {

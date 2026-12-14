@@ -13,6 +13,7 @@ interface UseInterviewChatOptions {
 }
 
 export function useInterviewChat({ sessionId, roundId, selectedModel }: UseInterviewChatOptions) {
+  const locale = 'en';
   const [input, setInput] = useState('');
     const modelRef = useRef(selectedModel);
   modelRef.current = selectedModel;

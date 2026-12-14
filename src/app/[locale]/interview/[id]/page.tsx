@@ -4,6 +4,7 @@ import { use, useEffect, useState } from 'react';
 import { InterviewRoom } from '@/components/interview/interview-room';
 import { useInterviewStore } from '@/stores/interview-store';
 import { Skeleton } from '@/components/ui/skeleton';
+import { dbMessagesToUIMessages } from '@/lib/ai/utils';
 import type { UIMessage } from 'ai';
 
 export default function InterviewRoomPage({ params }: { params: Promise<{ id: string }> }) {

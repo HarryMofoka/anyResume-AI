@@ -1,4 +1,5 @@
 'use client';
+import { t } from '@/i18n/use-translations';
 
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { useRouter, usePathname } from "next/navigation";
@@ -88,6 +89,32 @@ export function TranslateDialog({ open, onOpenChange, resumeId }: TranslateDialo
         const data = await res.json().catch(() => ({}));
         throw new Error(data.error || 'Translation failed');
       }
+
+      const readNDJSON = async (
+        response: Response,
+        onItem: (data: Record<string, unknown>) => void
+      ) => {
+        const reader = response.body?.getReader();
+        if (!reader) return;
+        const decoder = new TextDecoder();
+        let buffer = '';
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          buffer += decoder.decode(value, { stream: true });
+          const lines = buffer.split('\n');
+          buffer = lines.pop() ?? '';
+          for (const line of lines) {
+            const trimmed = line.trim();
+            if (!trimmed) continue;
+            try {
+              onItem(JSON.parse(trimmed) as Record<string, unknown>);
+            } catch {
+              // ignore malformed stream line
+            }
+          }
+        }
+      };
 
       await readNDJSON(res, (data) => {
         if (data.type === 'progress') {

@@ -1,4 +1,6 @@
 'use client';
+const locale = 'en';
+import { useTranslations } from '@/i18n/use-translations';
 
 import { useState } from 'react';
 import { useRouter, usePathname } from "next/navigation";

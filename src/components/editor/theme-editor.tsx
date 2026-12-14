@@ -1,4 +1,5 @@
 'use client';
+import { useTranslations } from '@/i18n/use-translations';
 
 import { useState, useCallback } from 'react';
 import {

@@ -1,4 +1,5 @@
 'use client';
+import { t } from '@/i18n/use-translations';
 
 import { Badge } from '@/components/ui/badge';
 import { useInterviewStore } from '@/stores/interview-store';

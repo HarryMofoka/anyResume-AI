@@ -1,4 +1,5 @@
 'use client';
+const locale = 'en';
 
 import { SkipForward, Lightbulb, Bookmark, BookmarkCheck, StopCircle, Pause } from 'lucide-react';
 import { Button } from '@/components/ui/button';

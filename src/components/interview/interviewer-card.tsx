@@ -1,4 +1,5 @@
 'use client';
+import { t } from '@/i18n/use-translations';
 
 import { cn } from '@/lib/utils';
 import type { InterviewerConfig } from '@/types/interview';

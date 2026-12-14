@@ -1,3 +1,4 @@
+import { t } from '@/i18n/use-translations';
 import Image from 'next/image';
 import Link from "next/link";
 import { Github } from 'lucide-react';
