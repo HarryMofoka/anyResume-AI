@@ -1,5 +1,14 @@
-docker rm -f jadeai
+#!/usr/bin/env bash
+set -euo pipefail
 
-docker rmi twwch/jadeai:latest
+# Provide AUTH_SECRET via environment variable (never hardcode secrets in scripts)
+: "${AUTH_SECRET:?Set AUTH_SECRET before running (e.g. export AUTH_SECRET=$(openssl rand -base64 32))}"
 
-docker run -d --name jadeai --platform linux/amd64 -p 3003:3000 -e AUTH_SECRET=l/UrZGNHj5a7EK4Uw6zu8/sBWxkRE6RcGRweGAX1Z5U= -v ./jadeai-data:/app/data twwch/jadeai:latest
+docker rm -f anyresume-ai 2>/dev/null || true
+docker build -t anyresume-ai:local .
+docker run -d \
+  --name anyresume-ai \
+  -p 3003:3000 \
+  -e AUTH_SECRET="${AUTH_SECRET}" \
+  -v ./anyresume-data:/app/data \
+  anyresume-ai:local
