@@ -14,6 +14,11 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
   const user = await resolveUser(fingerprint);
   if (!user) return new Response('Unauthorized', { status: 401 });
 
+  const session = await interviewRepository.findSession(sessionId);
+  if (!session || session.userId !== user.id) {
+    return NextResponse.json({ error: 'Not found' }, { status: 404 });
+  }
+
   const report = await interviewRepository.findReportBySessionId(sessionId);
   if (!report) return NextResponse.json({ error: 'No report found' }, { status: 404 });
 
@@ -56,9 +61,10 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
       };
     });
 
-    const lang = false ? '中文' : 'English';
+    const isZh = locale === 'zh';
+    const lang = isZh ? '中文' : 'English';
 
-    const reportPrompt = false
+    const reportPrompt = isZh
       ? `你是一位拥有丰富面试评估经验的人才评估专家。请基于以下面试对话记录，对候选人进行系统化、结构化的评估分析，生成专业的面试评估报告。请以 JSON 格式输出。
 
 # 岗位要求
